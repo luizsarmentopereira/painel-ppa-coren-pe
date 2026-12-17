@@ -37,12 +37,13 @@ insert into private.admin_config (id, pin_hash)
 values (1, extensions.crypt('COLOQUE_AQUI_O_NOVO_PIN', extensions.gen_salt('bf', 10)))
 on conflict (id) do update set pin_hash = excluded.pin_hash;
 
--- Trava de segurança: impede rodar o script sem trocar o PIN de exemplo
+-- Trava de segurança: impede rodar o script sem trocar o PIN de exemplo.
+-- (O texto de exemplo é montado em pedaços para um "substituir tudo" não alterá-lo.)
 do $$
 begin
   if exists (select 1 from private.admin_config
-             where pin_hash = extensions.crypt('COLOQUE_AQUI_O_NOVO_PIN', pin_hash)) then
-    raise exception 'Troque COLOQUE_AQUI_O_NOVO_PIN pelo PIN novo antes de rodar.';
+             where pin_hash = extensions.crypt('COLOQUE_AQUI' || '_O_NOVO_PIN', pin_hash)) then
+    raise exception 'O PIN de exemplo não foi trocado na linha "values (1, ...". Nada foi alterado.';
   end if;
 end $$;
 
