@@ -126,6 +126,101 @@ end $$;
 revoke all on function public._ppa_check_pin(text) from public, anon, authenticated;
 
 -- -----------------------------------------------------------------------------
+-- 2b. As 4 funções que tinham o PIN '2026' escrito no código passam a usar a
+--     checagem central (public._ppa_check_pin) e ganham search_path fixo.
+--     O comportamento de cada uma continua igual.
+create or replace function public.admin_upsert_initiative(
+    p_pin text, p_id bigint default null::bigint, p_eixo text default ''::text, p_objetivo text default ''::text,
+    p_numero text default ''::text, p_iniciativa text default ''::text, p_gestor text default ''::text,
+    p_gestor_original text default ''::text, p_area text default ''::text, p_sei text default '-'::text,
+    p_pad text default '-'::text, p_portaria text default '?'::text, p_status text default 'NÃO INICIADA'::text)
+returns bigint
+language plpgsql
+security definer
+set search_path = public
+as $function$
+declare
+    v_id bigint;
+begin
+    perform public._ppa_check_pin(p_pin);
+
+    if p_id is not null then
+        update ppa_initiatives
+        set eixo = p_eixo, objetivo = p_objetivo, numero = p_numero, iniciativa = p_iniciativa,
+            gestor = p_gestor, gestor_original = p_gestor_original, area = p_area,
+            sei = p_sei, pad = p_pad, portaria = p_portaria, status = p_status
+        where id = p_id
+        returning id into v_id;
+    else
+        insert into ppa_initiatives (eixo, objetivo, numero, iniciativa, gestor, gestor_original, area, sei, pad, portaria, status)
+        values (p_eixo, p_objetivo, p_numero, p_iniciativa, p_gestor, p_gestor_original, p_area, p_sei, p_pad, p_portaria, p_status)
+        returning id into v_id;
+    end if;
+
+    return v_id;
+end;
+$function$;
+
+create or replace function public.admin_delete_initiative(p_pin text, p_id bigint)
+returns void
+language plpgsql
+security definer
+set search_path = public
+as $function$
+begin
+    perform public._ppa_check_pin(p_pin);
+    delete from ppa_initiatives where id = p_id;
+end;
+$function$;
+
+create or replace function public.admin_upsert_gestor(p_pin text, p_nome text, p_area text default ''::text)
+returns void
+language plpgsql
+security definer
+set search_path = public
+as $function$
+begin
+    perform public._ppa_check_pin(p_pin);
+
+    if trim(coalesce(p_nome, '')) = '' then
+        raise exception 'Nome do gestor é obrigatório';
+    end if;
+
+    insert into ppa_gestores (nome, area)
+    values (trim(p_nome), trim(coalesce(p_area, '')))
+    on conflict (nome) do update
+    set area = case
+        when trim(excluded.area) <> '' then trim(excluded.area)
+        else ppa_gestores.area
+    end;
+end;
+$function$;
+
+create or replace function public.admin_delete_gestor(p_pin text, p_gestor text, p_novo_gestor text default null::text)
+returns void
+language plpgsql
+security definer
+set search_path = public
+as $function$
+begin
+    perform public._ppa_check_pin(p_pin);
+
+    if p_novo_gestor is not null and trim(p_novo_gestor) <> '' then
+        update ppa_initiatives
+        set gestor = trim(p_novo_gestor),
+            gestor_original = trim(p_novo_gestor)
+        where gestor = p_gestor;
+    else
+        delete from ppa_initiatives where gestor = p_gestor;
+    end if;
+
+    delete from ppa_gestores where nome = p_gestor;
+    delete from gestor_photos where gestor_name = p_gestor;
+    delete from ppa_fmea_overrides where item_key like '%\_' || p_gestor;
+end;
+$function$;
+
+-- -----------------------------------------------------------------------------
 -- 3. Tabelas: leitura pública; escrita SOMENTE pelas funções admin_*
 --    Inclui as tabelas antigas sem uso (ppa_iniciativas, ppa_gestor_photos):
 --    os dados delas NÃO são apagados, só deixam de aceitar escrita.
