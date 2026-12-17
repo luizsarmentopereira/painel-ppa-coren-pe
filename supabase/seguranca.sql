@@ -1,50 +1,23 @@
 -- =============================================================================
--- Endurecimento de segurança do Supabase — Painel PPA 2025/2027 COREN-PE
--- Rodar no SQL Editor do Supabase, UMA PARTE POR VEZ, na ordem.
+-- Segurança do Supabase — Painel PPA 2025/2027 COREN-PE
+--
+-- Como usar: SQL Editor do Supabase > New query > cole TUDO > troque o PIN na
+-- linha marcada > Run. Roda numa transação única: se der qualquer erro, nada
+-- é alterado.
+--
+-- Depois de rodar: APAGUE esta consulta da lista PRIVATE do SQL Editor
+-- (ela fica salva automaticamente e conteria o PIN novo).
+-- Nunca grave o PIN real neste arquivo do repositório; se quiser guardar uma
+-- cópia preenchida, use o nome seguranca.local.sql (fica fora do Git).
 -- =============================================================================
 
+begin;
 
 -- -----------------------------------------------------------------------------
--- PARTE 0 — DIAGNÓSTICO (só leitura, não altera nada)
--- Rode e guarde o resultado: ele mostra se as partes seguintes são seguras.
+-- 1. PIN guardado com hash, num esquema que a API não expõe
 -- -----------------------------------------------------------------------------
-
--- 0.1  RLS (segurança por linha) está ligada em cada tabela?
-select relname as tabela, relrowsecurity as rls_ligada
-from pg_class
-where relnamespace = 'public'::regnamespace
-  and relname in ('ppa_initiatives','gestor_photos','ppa_snapshots','ppa_fmea_overrides','ppa_gestores');
-
--- 0.2  Quais permissões de escrita o público (anon) e usuários logados têm direto nas tabelas?
---      O ideal é NENHUMA linha com INSERT/UPDATE/DELETE/TRUNCATE.
-select table_name, grantee, privilege_type
-from information_schema.role_table_grants
-where table_schema = 'public'
-  and grantee in ('anon','authenticated')
-  and privilege_type in ('INSERT','UPDATE','DELETE','TRUNCATE')
-  and table_name in ('ppa_initiatives','gestor_photos','ppa_snapshots','ppa_fmea_overrides','ppa_gestores')
-order by 1,2,3;
-
--- 0.3  Políticas de RLS existentes
-select tablename, policyname, cmd, roles, qual, with_check
-from pg_policies where schemaname = 'public' order by 1,2;
-
--- 0.4  Funções admin_*: precisam ser SECURITY DEFINER (secdef = true) para a Parte 3 não quebrar nada.
-select p.proname as funcao, p.prosecdef as secdef, pg_get_function_identity_arguments(p.oid) as args
-from pg_proc p
-where p.pronamespace = 'public'::regnamespace and p.proname like 'admin\_%'
-order by 1;
-
-
--- -----------------------------------------------------------------------------
--- PARTE 1 — PIN guardado com hash, fora do alcance da API, com limite de tentativas
--- O PIN antigo ('2026') ficou público no código da página: escolha um NOVO PIN,
--- longo (ex.: 10+ caracteres misturando letras e números).
--- -----------------------------------------------------------------------------
-
 create extension if not exists pgcrypto with schema extensions;
 
--- Esquema "private" não é exposto pela API do Supabase
 create schema if not exists private;
 revoke all on schema private from public, anon, authenticated;
 
@@ -59,12 +32,22 @@ create table if not exists private.pin_attempts (
 );
 create index if not exists pin_attempts_at_idx on private.pin_attempts (at);
 
--- >>> TROQUE 'COLOQUE_AQUI_O_NOVO_PIN' pelo novo PIN antes de rodar <<<
+-- >>> TROQUE pelo PIN novo: 12+ caracteres, letras e números (ex.: formato Xk7pQ2mW9rTa) <<<
 insert into private.admin_config (id, pin_hash)
 values (1, extensions.crypt('COLOQUE_AQUI_O_NOVO_PIN', extensions.gen_salt('bf', 10)))
 on conflict (id) do update set pin_hash = excluded.pin_hash;
 
--- Confere o PIN. Depois de 10 erros em 15 minutos, recusa tudo por 15 minutos.
+-- Trava de segurança: impede rodar o script sem trocar o PIN de exemplo
+do $$
+begin
+  if exists (select 1 from private.admin_config
+             where pin_hash = extensions.crypt('COLOQUE_AQUI_O_NOVO_PIN', pin_hash)) then
+    raise exception 'Troque COLOQUE_AQUI_O_NOVO_PIN pelo PIN novo antes de rodar.';
+  end if;
+end $$;
+
+-- Confere o PIN. Com 10 erros em 15 minutos (registrados pela tela de entrada
+-- do modo admin), recusa tudo por 15 minutos.
 create or replace function private.pin_ok(p_pin text)
 returns boolean
 language plpgsql
@@ -95,7 +78,7 @@ end;
 $$;
 revoke all on function private.pin_ok(text) from public, anon, authenticated;
 
--- Função que o painel chama ao entrar no modo admin
+-- Usada pelo painel na tela de entrada do modo admin
 create or replace function public.admin_check_pin(p_pin text)
 returns boolean
 language plpgsql
@@ -109,37 +92,89 @@ $$;
 revoke all on function public.admin_check_pin(text) from public;
 grant execute on function public.admin_check_pin(text) to anon, authenticated;
 
-
 -- -----------------------------------------------------------------------------
--- PARTE 2 — Fazer TODAS as funções admin_* usarem o PIN novo
--- Para cada função listada em 0.4: abra em Database > Functions, ache a linha que
--- compara o PIN (algo como  if p_pin <> '2026' then raise exception ...)  e troque por:
---
---     if not private.pin_ok(p_pin) then
---       raise exception 'PIN inválido';
---     end if;
---
--- Enquanto alguma função ainda comparar com '2026', o PIN antigo continua valendo nela.
+-- 2. Todas as funções admin_* passam a usar o PIN novo
+--    (todas chamam public._ppa_check_pin; basta trocar essa função)
 -- -----------------------------------------------------------------------------
-
-
--- -----------------------------------------------------------------------------
--- PARTE 3 — Leitura pública, escrita só pelas funções admin_* (que conferem o PIN)
--- SÓ RODE se na consulta 0.4 todas as funções admin_* aparecem com secdef = true.
--- Se alguma aparecer com false, me mande o resultado antes.
--- -----------------------------------------------------------------------------
-
 do $$
-declare t text;
+declare
+  rt text := pg_get_function_result('public._ppa_check_pin(text)'::regprocedure);
+  body text := $b$
+    begin
+      if not private.pin_ok(p_pin) then
+        raise exception 'PIN inválido';
+      end if;
+      %s
+    end
+  $b$;
 begin
-  foreach t in array array['ppa_initiatives','gestor_photos','ppa_snapshots','ppa_fmea_overrides','ppa_gestores']
+  if rt = 'void' then
+    execute format('create or replace function public._ppa_check_pin(p_pin text) returns void '
+                || 'language plpgsql security definer set search_path = '''' as %L',
+                   format(body, ''));
+  elsif rt = 'boolean' then
+    execute format('create or replace function public._ppa_check_pin(p_pin text) returns boolean '
+                || 'language plpgsql security definer set search_path = '''' as %L',
+                   format(body, 'return true;'));
+  else
+    raise exception '_ppa_check_pin retorna %, tipo não previsto: nada foi alterado.', rt;
+  end if;
+end $$;
+
+-- Só as funções admin_* (que rodam como dono) podem chamá-la; a API não
+revoke all on function public._ppa_check_pin(text) from public, anon, authenticated;
+
+-- -----------------------------------------------------------------------------
+-- 3. Tabelas: leitura pública; escrita SOMENTE pelas funções admin_*
+--    Inclui as tabelas antigas sem uso (ppa_iniciativas, ppa_gestor_photos):
+--    os dados delas NÃO são apagados, só deixam de aceitar escrita.
+-- -----------------------------------------------------------------------------
+do $$
+declare
+  t   text;
+  pol record;
+begin
+  foreach t in array array['ppa_initiatives','gestor_photos','ppa_snapshots','ppa_fmea_overrides',
+                           'ppa_gestores','ppa_iniciativas','ppa_gestor_photos']
   loop
+    if to_regclass('public.' || t) is null then
+      continue;
+    end if;
+
     execute format('alter table public.%I enable row level security', t);
-    execute format('revoke insert, update, delete, truncate on public.%I from anon, authenticated', t);
-    if not exists (select 1 from pg_policies where schemaname = 'public' and tablename = t and policyname = 'leitura_publica') then
+    execute format('revoke insert, update, delete, truncate on public.%I from public, anon, authenticated', t);
+
+    -- remove toda política que não seja só de leitura (ex.: "Acesso publico" ALL, "Admin insere PPA")
+    for pol in
+      select policyname from pg_policies
+      where schemaname = 'public' and tablename = t and cmd <> 'SELECT'
+    loop
+      execute format('drop policy %I on public.%I', pol.policyname, t);
+    end loop;
+
+    -- garante a leitura pública nas tabelas que o painel usa
+    if t <> 'ppa_iniciativas' and t <> 'ppa_gestor_photos'
+       and not exists (select 1 from pg_policies
+                       where schemaname = 'public' and tablename = t and cmd = 'SELECT') then
       execute format('create policy leitura_publica on public.%I for select to anon, authenticated using (true)', t);
     end if;
   end loop;
 end $$;
 
--- Depois da Parte 3, rode de novo a consulta 0.2: ela deve voltar vazia.
+commit;
+
+-- -----------------------------------------------------------------------------
+-- 4. CONFERÊNCIA (rode depois, numa consulta nova; só leitura)
+--    Esperado: nenhuma linha "Escrita"; nenhuma política diferente de SELECT;
+--    _ppa_check_pin chamando private.pin_ok.
+-- -----------------------------------------------------------------------------
+-- select 'Escrita' as tipo, table_name || ' / ' || grantee as item, string_agg(privilege_type, ', ') as detalhe
+-- from information_schema.role_table_grants
+-- where table_schema = 'public' and grantee in ('anon','authenticated','PUBLIC')
+--   and privilege_type in ('INSERT','UPDATE','DELETE','TRUNCATE')
+-- group by table_name, grantee
+-- union all
+-- select 'Politica', tablename || ' / ' || policyname, cmd
+-- from pg_policies where schemaname = 'public' and cmd <> 'SELECT'
+-- union all
+-- select 'Checagem PIN', '_ppa_check_pin', replace(pg_get_functiondef('public._ppa_check_pin(text)'::regprocedure), chr(10), ' ');
