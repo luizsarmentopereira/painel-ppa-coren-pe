@@ -80,3 +80,23 @@ portaria e no texto das iniciativas.
 - **Clique ou Enter abre o detalhe:** objetivo, gestor ou a própria IE (novo painel de IE).
 - **Teclado:** `/` ou `Ctrl+K` vai para a busca, as setas navegam e `Esc` limpa.
 - **CSS do Tailwind gerado de novo,** com as classes novas.
+
+# Alertas por e-mail do preenchimento mensal (17/12/2026)
+
+Passo a passo de instalação em **ALERTAS.md**. Script: **supabase/alertas.sql**.
+- **Prazo:** último dia útil do mês, descontando os feriados nacionais, de PE e do Recife.
+- **Avisos:** 5 dias úteis antes, 1 dia útil antes e no último dia, às 08:00. Só recebe quem
+  ainda tem IE ativa sem atualização no mês. Envio pelo Resend, agendado no próprio Supabase
+  (pg_cron + pg_net), sem servidor extra.
+- **Data da última atualização** em cada IE (`atualizado_em`), gravada automaticamente ao salvar.
+  Só trocar o gestor não conta como atualização.
+- **Novo quadro "E-mails e Alertas"** no modo admin:
+  - cadastro do e-mail de cada gestor;
+  - prazo e datas dos avisos do mês;
+  - quem está pendente ou sem e-mail;
+  - botão "Confirmar mês" para quando não houve mudança a salvar;
+  - histórico dos envios.
+- **Os e-mails ficam em área privada do banco.** A API pública não lê; só o modo admin, com PIN.
+  Eles somem da tela ao sair do modo admin e não entram na exportação pública.
+- **Correção:** chamar uma função que ainda não existe no Supabase não derruba mais o modo admin.
+  A mensagem de erro citava "p_pin" e era confundida com PIN recusado.
