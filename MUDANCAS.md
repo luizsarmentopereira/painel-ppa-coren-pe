@@ -1,0 +1,82 @@
+# Mudanças — Painel PPA 2025/2027 (17/12/2026)
+
+1. **PIN fora do código.** O PIN `2026` não está mais no HTML. O PIN digitado é conferido pelo
+   servidor (função `admin_check_pin`, ver `supabase/seguranca.sql`). Sem essa função, o modo
+   admin abre e o servidor confere o PIN na primeira alteração; se recusar, o modo admin é encerrado.
+2. **Botão "Carregar Exemplo de Evolução" removido.** Ele substituía a série mensal real por dados
+   de demonstração, sem pedir confirmação.
+3. **IEs compartilhadas contadas uma vez só.** A OE 05 / IE11 tem uma linha para cada gestor
+   (Suzana Costa e Juliana Xavier). Totais, taxas, OKR e snapshots agora contam 101 IEs, não 102.
+   As visões por gestor não mudam.
+4. **Siglas de área.** `APLEN` passa a ser `ASPLEN` e `DFIN` passa a ser `DEFIN` (lista `AREA_ALIASES`). Novo quadro
+   "Pendências de dados", visível só no modo admin: área "ATUALIZAR", siglas parecidas
+   (se aparecerem), campos com duas áreas e IEs ativas sem portaria.
+5. **FMEA sem penalizar SEI vazio.** O SEI está em branco em 99 das 102 linhas e subia a nota de
+   Detecção de quase tudo. "Portaria parada em 2024" agora só vale quando não há portaria de 2025
+   ou 2026. Com os dados locais: críticos 19 → 14, altos 12 → 16, moderados 9 → 2, baixos 50 → 58.
+6. **Contadores sem número fixo** no HTML ("102", "42"): mostram "…" até carregar.
+7. **Calibração FMEA segue a IE.** Agora é gravada pelo id da IE (`ID_<id>`) e não se perde
+   quando a IE muda de gestor. Calibrações antigas continuam sendo lidas e passam para a nova chave
+   na próxima edição.
+
+# Auditoria de segurança (17/12/2026)
+
+Método: cada campo de dados recebeu código malicioso e o painel foi aberto em todas as abas e modais
+num navegador real. Antes, 8 campos executavam código; depois das correções, nenhum.
+
+## Corrigido no painel (index.html)
+1. **Injeção de código pelo campo área** (aba Mapa): a lista de áreas entrava sem tratamento num
+   atributo `title`. Qualquer pessoa com acesso de escrita podia rodar código no navegador de quem
+   abrisse o painel, inclusive para roubar o PIN.
+2. **Injeção de código pela foto do gestor:** a foto era usada direto no `src` da imagem, e a
+   importação de fotos por JSON aceitava qualquer texto que começasse com `data:image`. Agora só
+   entra imagem embutida válida (PNG, JPEG, WEBP ou GIF em base64), na leitura do banco, na
+   importação e na exportação.
+3. **Botões quebrados ou exploráveis por nomes com `\` ou `"`:** os nomes de gestor, os ids e as
+   chaves da FMEA dentro de `onclick` agora são codificados de forma segura (`jsArg`).
+4. **Snapshots e calibrações da FMEA validados:** rótulo como texto curto, números como números,
+   S/O/D só de 1 a 10.
+5. **Exportação do "HTML Público":** um rótulo ou texto contendo `</script>` podia injetar código no
+   arquivo exportado, e `$&` corrompia os dados. Os dois casos foram corrigidos.
+6. **Bibliotecas externas com versão fixa e verificação de integridade (SRI):** Chart.js, html2pdf,
+   Supabase (antes `@2`, que muda sozinho, agora `2.120.1`) e Font Awesome. Se o CDN for adulterado,
+   o navegador recusa o arquivo.
+7. **Tailwind sem script externo:** o `cdn.tailwindcss.com` (que não permite SRI e é desaconselhado
+   em produção) foi trocado pelo CSS gerado e embutido (34 KB). Visual conferido em captura de tela.
+8. **Política de segurança de conteúdo (CSP):** a página só carrega código do jsdelivr, só envia
+   dados para o Supabase do painel e não aceita plugins, `<base>` nem formulários externos. Também
+   não envia o endereço da página para outros sites (`referrer`).
+9. **Limite de tentativas de PIN:** o painel mostra a mensagem de bloqueio do servidor.
+10. **Modo admin encerra após 30 minutos sem uso.**
+
+## Falta fazer no Supabase (`supabase/seguranca.sql`)
+- **Parte 0:** diagnóstico, só leitura.
+- **Parte 1:** PIN novo guardado com hash, numa área que a API não expõe, com bloqueio de 15 minutos
+  após 10 erros.
+- **Parte 2:** trocar a checagem do PIN em cada função `admin_*`.
+- **Parte 3:** RLS ligada, leitura pública, escrita direta nas tabelas bloqueada.
+
+## Riscos que continuam (dependem de decisão)
+- **Os dados são públicos por desenho:** qualquer pessoa com o link (ou com a chave publicável, que
+  aparece em qualquer site Supabase) lê todas as tabelas, inclusive as fotos. Se isso não puder,
+  é preciso login de verdade (Supabase Auth).
+- **Um PIN compartilhado não diz quem alterou o quê.** Login individual resolveria e daria trilha
+  de auditoria.
+- **Proteção contra clickjacking** (`frame-ancestors`) só funciona por cabeçalho HTTP de quem
+  hospeda a página, não dentro do HTML.
+
+# Busca universal (17/12/2026)
+
+Barra de pesquisa no topo da página inicial. Ela procura em OE, IE, gestores, área, status, SEI, PAD,
+portaria e no texto das iniciativas.
+- **Sem acento e sem diferença de maiúsculas:** `fiscalizacao` acha "Fiscalização".
+- **Trechos e várias palavras:** `fisc`, `suz`, `gestao participativa`. Cada palavra precisa
+  aparecer em algum campo da iniciativa. Palavras como "de", "da" e "e" são ignoradas.
+- **Por número:** `oe 2`, `OE02`, `objetivo 2`, `ie 5`, `IE05`, `oe 2 ie 5`, `oe 5 suzana`.
+- **SEI, PAD e portaria com ou sem pontuação:** `663/2024` = `6632024`, `00242.128` = `00242128`.
+- **Frase exata entre aspas:** `"primeiros passos"`.
+- **Resultados em grupos** (Objetivos, Gestores, Iniciativas), com o termo destacado. A IE
+  compartilhada aparece uma vez só, com todos os gestores.
+- **Clique ou Enter abre o detalhe:** objetivo, gestor ou a própria IE (novo painel de IE).
+- **Teclado:** `/` ou `Ctrl+K` vai para a busca, as setas navegam e `Esc` limpa.
+- **CSS do Tailwind gerado de novo,** com as classes novas.
