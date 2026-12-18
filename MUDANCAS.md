@@ -128,3 +128,15 @@ Passo a passo de instalação em **ALERTAS.md**. Script: **supabase/alertas.sql*
   O painel respeita os filtros da aba, e cada linha abre o detalhe da IE.
 - **Feriados no navegador:** lista igual à de `supabase/alertas.sql`, usada para calcular o prazo
   mostrado no cabeçalho. Mantenha as duas listas iguais.
+
+## Ajustes visuais de consistência (18/12/2026)
+
+O diagrama do **Mapa de Conexões** não foi alterado.
+
+- **Cores de status iguais em todo o painel.** A Matriz Gestor × OE agora usa as mesmas cores das caixas de KPI: concluída em verde (verde claro quando parcial), em andamento em azul, não iniciada em âmbar e cancelada em vermelho claro. A legenda acompanha.
+- **Uma só régua de taxa efetiva** (a mesma da OKR): ≥ 70% verde, 40–69% âmbar, < 40% vermelho. Vale para o selo "Efetiva" dos cards de gestor, os cards de OE e as barras do gráfico "Eficiência real", que ganhou legenda. Quem só tem IEs canceladas mostra "Efetiva: —" em cinza, em vez de um 0% verde.
+- **Visão em grade dos gestores.** Botões "Lista | Grade" ao lado de "Ordenar". A grade mostra 3 cards por linha (1 no celular), com a mesma altura; o card aberto ocupa a linha inteira. A escolha fica salva no navegador.
+- **Número da IE sem ponto final** nas telas, no drawer, nos avisos e nos modais (ex.: "IE01." aparece como "IE01"). A busca continua aceitando as duas formas.
+- **Ícones das abas** em Font Awesome, no lugar dos emojis.
+- **Títulos dos gráficos** da Análise das OEs sem caixa alta, e subtítulos do cabeçalho da matriz com contraste legível.
+- Botões "Expandir" e "Recolher" mais curtos, para a barra caber em uma linha.
