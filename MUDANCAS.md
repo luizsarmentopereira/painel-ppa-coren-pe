@@ -179,3 +179,10 @@ A partir daí, o PIN sozinho não abre mais a edição, e a troca de senha passa
   - Desativar uma pessoa ou mudar o perfil dela encerra a sessão na hora.
   - O que o navegador guarda é só um código de sessão, nesta aba; a senha não fica salva.
 - A cópia "HTML público" continua sem login nem edição.
+
+## Favicon e cabeçalho mais limpo (18/12/2026)
+
+- **Favicon**: o símbolo da ASPLAQ num quadrado branco, no próprio `index.html` (não precisa de arquivo extra). Também vale como ícone ao salvar o painel na tela inicial do celular.
+- **Logos empilhadas**: COREN-PE em cima e ASPLAQ embaixo, num cartão branco só, separadas por uma linha. No celular elas ficam lado a lado para não ocupar a tela.
+- As duas logos foram recortadas (tinham uma margem transparente grande) e ficaram mais leves. **Publique também os novos `logo_coren.png` e `logo_asplaq.png`**, junto com o `index.html`.
+- **Menos repetição**: saiu a linha "ASPLAQ · Inteligência Estratégica" (a logo já diz isso), o subtítulo ficou mais curto e o contador "fotos salvas" só aparece para quem está logado.
