@@ -354,7 +354,8 @@ begin
     exit when p_limite is not null and v_n >= p_limite;
     gestor := r.gestor; email := r.email; n_ies := jsonb_array_length(r.ies);
 
-    if r.email is null then
+    -- No modo teste, até quem está sem e-mail gera o aviso (vai para o e-mail de teste).
+    if r.email is null and not v_teste then
       situacao := 'sem e-mail cadastrado';
       insert into private.alerta_log (prazo, tipo, gestor, n_ies, teste, erro)
       values (v_prazo, v_tipo, r.gestor, n_ies, v_teste, 'sem e-mail cadastrado');
