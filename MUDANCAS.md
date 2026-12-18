@@ -100,3 +100,31 @@ Passo a passo de instalação em **ALERTAS.md**. Script: **supabase/alertas.sql*
   Eles somem da tela ao sair do modo admin e não entram na exportação pública.
 - **Correção:** chamar uma função que ainda não existe no Supabase não derruba mais o modo admin.
   A mensagem de erro citava "p_pin" e era confundida com PIN recusado.
+
+# Cabeçalho, aba Análises (com PMO e PMI) e KPIs expansíveis (18/12/2026)
+
+- **Cabeçalho maior,** com subtítulo e 4 indicadores de todo o PPA (sem filtros):
+  - execução efetiva e ritmo;
+  - tamanho do portfólio (IEs, OEs, gestores e IEs em aberto);
+  - mês do ciclo 2025–2027 e desvio entre execução e tempo decorrido;
+  - prazo da atualização do mês, com dias úteis restantes e, quando houver dados, quantas IEs já foram atualizadas.
+- **Aba única "Análises":** central com um cartão para cada análise e uma barra para trocar de
+  análise. Reúne Análise das OEs, Evolução Mensal, Matriz Gestor × OE, OKR, FMEA, PMO e PMI.
+- **Nova Análise PMO (saúde do portfólio):**
+  - ritmo por OE e por área, comparando a execução efetiva com o tempo decorrido do ciclo;
+  - carga por gestor e sobrecarga;
+  - IEs paradas;
+  - pendências de cadastro (portaria, PAD, SEI, área).
+- **Nova Análise PMI (PMBOK):**
+  - nota de 0 a 100 por IE em 7 áreas de conhecimento: Integração, Escopo, Cronograma, Riscos,
+    Recursos, Comunicações e Partes interessadas;
+  - gráfico radar, mapa de calor OE × área e lista das IEs abaixo de 50;
+  - Custos, Qualidade e Aquisições aparecem como "sem dados".
+- **Caixas de KPI clicáveis:** cada caixa abre um painel com:
+  - a distribuição por OE, área e gestor;
+  - destaques do tipo de caixa;
+  - a tabela completa das IEs.
+
+  O painel respeita os filtros da aba, e cada linha abre o detalhe da IE.
+- **Feriados no navegador:** lista igual à de `supabase/alertas.sql`, usada para calcular o prazo
+  mostrado no cabeçalho. Mantenha as duas listas iguais.
