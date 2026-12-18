@@ -140,3 +140,42 @@ O diagrama do **Mapa de Conexões** não foi alterado.
 - **Ícones das abas** em Font Awesome, no lugar dos emojis.
 - **Títulos dos gráficos** da Análise das OEs sem caixa alta, e subtítulos do cabeçalho da matriz com contraste legível.
 - Botões "Expandir" e "Recolher" mais curtos, para a barra caber em uma linha.
+
+## Login por usuário e senha, cadastro de usuários e histórico de alterações (18/12/2026)
+
+O PIN compartilhado foi substituído por login individual. Cada pessoa entra com o seu usuário e a sua senha, e tudo o que ela altera fica registrado com o nome dela.
+
+### Instalação (uma vez)
+
+1. No Supabase, abra **SQL Editor → New query**, cole todo o `supabase/usuarios.sql` e clique em **Run**. O script não tem nada para preencher.
+2. Publique o novo `index.html` onde o painel fica hospedado.
+3. Entre com o usuário `luiz.pereira`. A senha é o PIN atual: o script copia o PIN já guardado (com hash), sem que ele apareça em lugar nenhum.
+
+A partir daí, o PIN sozinho não abre mais a edição, e a troca de senha passa a ser feita em **Minha conta**.
+
+### Como funciona
+
+- **Entrar**: o botão do cabeçalho virou "Entrar". Depois do login, ele mostra o seu nome e abre o menu com **Minha conta**, **Usuários**, **Histórico de alterações** e **Sair**.
+- **Perfis**:
+  - **Editor**: altera o planejamento (IEs, gestores, fotos, retratos mensais, FMEA, e-mails e alertas).
+  - **Administrador**: faz o mesmo e também cadastra pessoas e vê o histórico.
+- **Usuários** (só administradores):
+  - Cadastra nome, login (sugerido a partir do nome, ex.: maria.silva), perfil e uma senha provisória gerada pelo painel.
+  - A senha provisória aparece uma única vez, com botão de copiar. No primeiro acesso, o painel exige que a pessoa defina uma senha pessoal antes de editar.
+  - Na lista dá para mudar nome e perfil, desativar ou reativar o acesso e redefinir a senha.
+  - Ninguém é apagado, para preservar o histórico.
+  - Um administrador não consegue tirar o próprio acesso, e o painel sempre mantém pelo menos um administrador ativo.
+- **Histórico de alterações** (só administradores):
+  - Mostra quem alterou o quê e quando, com o valor anterior e o novo de cada campo. Exemplo: "Status: CONCLUÍDO → EM ANDAMENTO".
+  - Inclui entradas no painel, cadastros, mudanças de perfil e redefinições de senha.
+  - Dá para filtrar por pessoa e buscar por IE, gestor ou texto.
+  - O registro é feito pelo próprio banco (gatilhos), então vale para qualquer alteração. O que não passa pelo painel (ex.: rotinas automáticas) aparece como "Sistema".
+- **Senhas**:
+  - De 10 a 72 caracteres, com letras e números, guardadas com hash (bcrypt).
+  - Depois de 8 tentativas erradas num mesmo usuário, o login dele fica bloqueado por 15 minutos.
+  - Trocar a senha encerra as outras sessões abertas daquela pessoa.
+- **Sessão**:
+  - Dura até 12 horas e cai após 2 horas sem uso no servidor (30 minutos sem uso na tela).
+  - Desativar uma pessoa ou mudar o perfil dela encerra a sessão na hora.
+  - O que o navegador guarda é só um código de sessão, nesta aba; a senha não fica salva.
+- A cópia "HTML público" continua sem login nem edição.

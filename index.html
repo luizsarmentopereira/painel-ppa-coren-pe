@@ -186,6 +186,16 @@
         .app-actions .btn--primary:hover { background:#eff6ff; border-color:#eff6ff; color:#0F2C59; box-shadow:0 8px 18px -10px rgba(0,0,0,.5); }
         .app-actions .btn--primary i { color:#1E56A0; }
 
+        .user-menu-label { max-width:180px; overflow:hidden; text-overflow:ellipsis; }
+        .user-menu-caret { font-size:10px; opacity:.8; }
+        .user-menu { position:fixed; z-index:60; min-width:250px; background:#ffffff; border:1px solid var(--line); border-radius:14px; box-shadow:0 18px 40px -16px rgba(15,23,42,.45); padding:6px; }
+        .user-menu__head { display:flex; flex-direction:column; gap:3px; padding:10px 12px 9px; margin-bottom:4px; border-bottom:1px solid var(--line); }
+        .user-menu__head strong { font:700 13px/1.3 'Inter',sans-serif; color:#0F2C59; }
+        .user-menu__head span { font-size:11px; color:#64748b; }
+        .user-menu button { display:flex; align-items:center; gap:10px; width:100%; padding:9px 12px; border-radius:9px; font:600 13px/1 'Inter',sans-serif; color:#334155; text-align:left; cursor:pointer; }
+        .user-menu button:hover, .user-menu button:focus-visible { background:#f1f5f9; outline:none; }
+        .user-menu button i { width:16px; text-align:center; color:#1E56A0; }
+        .user-menu hr { border:0; border-top:1px solid var(--line); margin:4px 0; }
         .btn { display:inline-flex; align-items:center; gap:8px; height:38px; padding:0 15px; border-radius:10px; border:1px solid var(--line); background:#fff; color:var(--ink-2); font:600 13px/1 'Inter',sans-serif; cursor:pointer; white-space:nowrap; transition:background .15s, border-color .15s, color .15s, box-shadow .15s; }
         .btn:hover { background:#f3f5fa; border-color:#d5dbe8; color:var(--ink); }
         .btn i { font-size:13px; color:var(--brand); }
@@ -208,6 +218,7 @@
             .app-header__inner { padding:14px 16px; }
             .app-actions { width:100%; }
             .app-actions .btn { flex:1; justify-content:center; }
+            .app-actions .user-menu-wrap { flex:1; display:flex; }
         }
 
         /* ---------- Página ---------- */
@@ -255,7 +266,7 @@
     </style>
     <!-- Tailwind CSS v3.4 gerado a partir das classes desta página (substitui o script cdn.tailwindcss.com).
          Ao adicionar classes novas, gere de novo: npx tailwindcss@3 -i in.css -o out.css --minify --content index.html -->
-    <style id="tailwind-build">*,:after,:before{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/*! tailwindcss v3.4.19 | MIT License | https://tailwindcss.com*/*,:after,:before{box-sizing:border-box;border:0 solid #e5e7eb}:after,:before{--tw-content:""}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;-o-tab-size:4;tab-size:4;font-family:ui-sans-serif,system-ui,sans-serif,Apple Color Emoji,Segoe UI Emoji,Segoe UI Symbol,Noto Color Emoji;font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,Liberation Mono,Courier New,monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0}fieldset,legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::-moz-placeholder,textarea::-moz-placeholder{opacity:1;color:#9ca3af}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.container{width:100%}@media (min-width:640px){.container{max-width:640px}}@media (min-width:768px){.container{max-width:768px}}@media (min-width:1024px){.container{max-width:1024px}}@media (min-width:1280px){.container{max-width:1280px}}@media (min-width:1536px){.container{max-width:1536px}}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border-width:0}.pointer-events-none{pointer-events:none}.pointer-events-auto{pointer-events:auto}.visible{visibility:visible}.static{position:static}.fixed{position:fixed}.absolute{position:absolute}.relative{position:relative}.sticky{position:sticky}.inset-0{inset:0}.-bottom-1{bottom:-.25rem}.-right-1{right:-.25rem}.-top-1{top:-.25rem}.bottom-5{bottom:1.25rem}.left-0{left:0}.left-3{left:.75rem}.left-3\.5{left:.875rem}.left-4{left:1rem}.right-3{right:.75rem}.right-5{right:1.25rem}.top-0{top:0}.top-1\/2{top:50%}.z-10{z-index:10}.z-20{z-index:20}.z-30{z-index:30}.z-40{z-index:40}.z-50{z-index:50}.z-\[45\]{z-index:45}.col-span-2{grid-column:span 2/span 2}.col-span-full{grid-column:1/-1}.mx-auto{margin-left:auto;margin-right:auto}.my-4{margin-top:1rem;margin-bottom:1rem}.my-6{margin-top:1.5rem;margin-bottom:1.5rem}.my-auto{margin-top:auto;margin-bottom:auto}.-mt-2{margin-top:-.5rem}.mb-0\.5{margin-bottom:.125rem}.mb-1{margin-bottom:.25rem}.mb-1\.5{margin-bottom:.375rem}.mb-2{margin-bottom:.5rem}.mb-20{margin-bottom:5rem}.mb-3{margin-bottom:.75rem}.mb-4{margin-bottom:1rem}.mb-6{margin-bottom:1.5rem}.ml-0\.5{margin-left:.125rem}.ml-1{margin-left:.25rem}.ml-5{margin-left:1.25rem}.ml-auto{margin-left:auto}.mr-0\.5{margin-right:.125rem}.mr-1{margin-right:.25rem}.mr-1\.5{margin-right:.375rem}.mt-0\.5{margin-top:.125rem}.mt-1{margin-top:.25rem}.mt-1\.5{margin-top:.375rem}.mt-10{margin-top:2.5rem}.mt-2{margin-top:.5rem}.mt-2\.5{margin-top:.625rem}.mt-20{margin-top:5rem}.mt-3{margin-top:.75rem}.mt-4{margin-top:1rem}.mt-auto{margin-top:auto}.line-clamp-2{overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2}.block{display:block}.inline-block{display:inline-block}.inline{display:inline}.flex{display:flex}.inline-flex{display:inline-flex}.table{display:table}.\!grid{display:grid!important}.grid{display:grid}.hidden{display:none}.h-1\.5{height:.375rem}.h-10{height:2.5rem}.h-11{height:2.75rem}.h-12{height:3rem}.h-14{height:3.5rem}.h-2{height:.5rem}.h-2\.5{height:.625rem}.h-24{height:6rem}.h-4{height:1rem}.h-5{height:1.25rem}.h-6{height:1.5rem}.h-7{height:1.75rem}.h-8{height:2rem}.h-9{height:2.25rem}.h-\[270px\]{height:270px}.h-\[300px\]{height:300px}.h-\[320px\]{height:320px}.h-\[360px\]{height:360px}.h-full{height:100%}.max-h-56{max-height:14rem}.max-h-\[250px\]{max-height:250px}.max-h-\[50vh\]{max-height:50vh}.max-h-\[650px\]{max-height:650px}.max-h-\[680px\]{max-height:680px}.max-h-\[70vh\]{max-height:70vh}.min-h-screen{min-height:100vh}.w-1\.5{width:.375rem}.w-10{width:2.5rem}.w-11{width:2.75rem}.w-12{width:3rem}.w-14{width:3.5rem}.w-2\.5{width:.625rem}.w-20{width:5rem}.w-24{width:6rem}.w-28{width:7rem}.w-3{width:.75rem}.w-32{width:8rem}.w-36{width:9rem}.w-4{width:1rem}.w-6{width:1.5rem}.w-7{width:1.75rem}.w-8{width:2rem}.w-9{width:2.25rem}.w-\[22\%\]{width:22%}.w-\[66px\]{width:66px}.w-\[86px\]{width:86px}.w-auto{width:auto}.w-full{width:100%}.w-px{width:1px}.min-w-0{min-width:0}.min-w-\[1040px\]{min-width:1040px}.min-w-\[115px\]{min-width:115px}.min-w-\[132px\]{min-width:132px}.min-w-\[180px\]{min-width:180px}.min-w-\[185px\]{min-width:185px}.min-w-\[190px\]{min-width:190px}.min-w-\[200px\]{min-width:200px}.min-w-\[210px\]{min-width:210px}.min-w-\[230px\]{min-width:230px}.min-w-\[235px\]{min-width:235px}.min-w-\[240px\]{min-width:240px}.min-w-\[290px\]{min-width:290px}.max-w-2xl{max-width:42rem}.max-w-3xl{max-width:48rem}.max-w-4xl{max-width:56rem}.max-w-5xl{max-width:64rem}.max-w-6xl{max-width:72rem}.max-w-7xl{max-width:80rem}.max-w-\[110px\]{max-width:110px}.max-w-lg{max-width:32rem}.max-w-md{max-width:28rem}.max-w-sm{max-width:24rem}.max-w-xl{max-width:36rem}.flex-1{flex:1 1 0%}.shrink-0{flex-shrink:0}.border-collapse{border-collapse:collapse}.border-separate{border-collapse:separate}.-translate-y-1\/2{--tw-translate-y:-50%}.-translate-y-1\/2,.translate-y-2{transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.translate-y-2{--tw-translate-y:0.5rem}.rotate-180{--tw-rotate:180deg}.rotate-180,.transform{transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}@keyframes spin{to{transform:rotate(1turn)}}.animate-spin{animation:spin 1s linear infinite}.cursor-pointer{cursor:pointer}.select-none{-webkit-user-select:none;-moz-user-select:none;user-select:none}.resize{resize:both}.list-disc{list-style-type:disc}.grid-cols-1{grid-template-columns:repeat(1,minmax(0,1fr))}.grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.grid-cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}.grid-cols-4{grid-template-columns:repeat(4,minmax(0,1fr))}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.items-start{align-items:flex-start}.items-center{align-items:center}.items-baseline{align-items:baseline}.items-stretch{align-items:stretch}.justify-end{justify-content:flex-end}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-1{gap:.25rem}.gap-1\.5{gap:.375rem}.gap-2{gap:.5rem}.gap-2\.5{gap:.625rem}.gap-3{gap:.75rem}.gap-3\.5{gap:.875rem}.gap-4{gap:1rem}.gap-5{gap:1.25rem}.gap-6{gap:1.5rem}.gap-x-3{-moz-column-gap:.75rem;column-gap:.75rem}.gap-y-0\.5{row-gap:.125rem}.space-y-0\.5>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.125rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.125rem*var(--tw-space-y-reverse))}.space-y-1>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.25rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.25rem*var(--tw-space-y-reverse))}.space-y-1\.5>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.375rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.375rem*var(--tw-space-y-reverse))}.space-y-2>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.5rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.5rem*var(--tw-space-y-reverse))}.space-y-2\.5>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.625rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.625rem*var(--tw-space-y-reverse))}.space-y-3>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.75rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.75rem*var(--tw-space-y-reverse))}.space-y-3\.5>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.875rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.875rem*var(--tw-space-y-reverse))}.space-y-4>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1rem*var(--tw-space-y-reverse))}.space-y-5>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1.25rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1.25rem*var(--tw-space-y-reverse))}.space-y-6>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1.5rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1.5rem*var(--tw-space-y-reverse))}.divide-y>:not([hidden])~:not([hidden]){--tw-divide-y-reverse:0;border-top-width:calc(1px*(1 - var(--tw-divide-y-reverse)));border-bottom-width:calc(1px*var(--tw-divide-y-reverse))}.divide-slate-100>:not([hidden])~:not([hidden]){--tw-divide-opacity:1;border-color:rgb(241 245 249/var(--tw-divide-opacity,1))}.divide-slate-200>:not([hidden])~:not([hidden]){--tw-divide-opacity:1;border-color:rgb(226 232 240/var(--tw-divide-opacity,1))}.self-start{align-self:flex-start}.self-end{align-self:flex-end}.overflow-hidden{overflow:hidden}.overflow-x-auto{overflow-x:auto}.overflow-y-auto{overflow-y:auto}.truncate{overflow:hidden;text-overflow:ellipsis}.truncate,.whitespace-nowrap{white-space:nowrap}.rounded{border-radius:.25rem}.rounded-2xl{border-radius:1rem}.rounded-full{border-radius:9999px}.rounded-lg{border-radius:.5rem}.rounded-md{border-radius:.375rem}.rounded-sm{border-radius:.125rem}.rounded-xl{border-radius:.75rem}.border{border-width:1px}.border-2{border-width:2px}.border-4{border-width:4px}.border-y{border-top-width:1px}.border-b,.border-y{border-bottom-width:1px}.border-b-\[3px\]{border-bottom-width:3px}.border-l{border-left-width:1px}.border-l-4{border-left-width:4px}.border-r{border-right-width:1px}.border-t{border-top-width:1px}.border-dashed{border-style:dashed}.border-\[\#0F2C59\]{--tw-border-opacity:1;border-color:rgb(15 44 89/var(--tw-border-opacity,1))}.border-\[\#10B981\]{--tw-border-opacity:1;border-color:rgb(16 185 129/var(--tw-border-opacity,1))}.border-\[\#1E56A0\]{--tw-border-opacity:1;border-color:rgb(30 86 160/var(--tw-border-opacity,1))}.border-\[\#1d4ed8\]{--tw-border-opacity:1;border-color:rgb(29 78 216/var(--tw-border-opacity,1))}.border-\[\#8B5CF6\]{--tw-border-opacity:1;border-color:rgb(139 92 246/var(--tw-border-opacity,1))}.border-\[\#EF4444\]{--tw-border-opacity:1;border-color:rgb(239 68 68/var(--tw-border-opacity,1))}.border-\[\#F5B800\]{--tw-border-opacity:1;border-color:rgb(245 184 0/var(--tw-border-opacity,1))}.border-\[\#e2e8f0\]{--tw-border-opacity:1;border-color:rgb(226 232 240/var(--tw-border-opacity,1))}.border-amber-200{--tw-border-opacity:1;border-color:rgb(253 230 138/var(--tw-border-opacity,1))}.border-amber-200\/70{border-color:hsla(48,97%,77%,.7)}.border-amber-300{--tw-border-opacity:1;border-color:rgb(252 211 77/var(--tw-border-opacity,1))}.border-blue-100{--tw-border-opacity:1;border-color:rgb(219 234 254/var(--tw-border-opacity,1))}.border-blue-200{--tw-border-opacity:1;border-color:rgb(191 219 254/var(--tw-border-opacity,1))}.border-blue-200\/70{border-color:rgba(191,219,254,.7)}.border-blue-300{--tw-border-opacity:1;border-color:rgb(147 197 253/var(--tw-border-opacity,1))}.border-blue-400\/30{border-color:rgba(96,165,250,.3)}.border-emerald-200{--tw-border-opacity:1;border-color:rgb(167 243 208/var(--tw-border-opacity,1))}.border-emerald-200\/70{border-color:rgba(167,243,208,.7)}.border-emerald-300{--tw-border-opacity:1;border-color:rgb(110 231 183/var(--tw-border-opacity,1))}.border-emerald-600{--tw-border-opacity:1;border-color:rgb(5 150 105/var(--tw-border-opacity,1))}.border-red-200{--tw-border-opacity:1;border-color:rgb(254 202 202/var(--tw-border-opacity,1))}.border-red-300{--tw-border-opacity:1;border-color:rgb(252 165 165/var(--tw-border-opacity,1))}.border-red-400{--tw-border-opacity:1;border-color:rgb(248 113 113/var(--tw-border-opacity,1))}.border-slate-100{--tw-border-opacity:1;border-color:rgb(241 245 249/var(--tw-border-opacity,1))}.border-slate-200{--tw-border-opacity:1;border-color:rgb(226 232 240/var(--tw-border-opacity,1))}.border-slate-200\/80{border-color:rgba(226,232,240,.8)}.border-slate-300{--tw-border-opacity:1;border-color:rgb(203 213 225/var(--tw-border-opacity,1))}.border-transparent{border-color:transparent}.border-white{--tw-border-opacity:1;border-color:rgb(255 255 255/var(--tw-border-opacity,1))}.border-white\/10{border-color:hsla(0,0%,100%,.1)}.border-white\/15{border-color:hsla(0,0%,100%,.15)}.border-white\/20{border-color:hsla(0,0%,100%,.2)}.border-t-transparent{border-top-color:transparent}.bg-\[\#0F2C59\]{--tw-bg-opacity:1;background-color:rgb(15 44 89/var(--tw-bg-opacity,1))}.bg-\[\#0F2C59\]\/10{background-color:rgba(15,44,89,.1)}.bg-\[\#10B981\]{--tw-bg-opacity:1;background-color:rgb(16 185 129/var(--tw-bg-opacity,1))}.bg-\[\#1E56A0\]{--tw-bg-opacity:1;background-color:rgb(30 86 160/var(--tw-bg-opacity,1))}.bg-\[\#EF4444\]{--tw-bg-opacity:1;background-color:rgb(239 68 68/var(--tw-bg-opacity,1))}.bg-\[\#F59E0B\]{--tw-bg-opacity:1;background-color:rgb(245 158 11/var(--tw-bg-opacity,1))}.bg-\[\#ecfdf5\]{--tw-bg-opacity:1;background-color:rgb(236 253 245/var(--tw-bg-opacity,1))}.bg-\[\#eff6ff\]{--tw-bg-opacity:1;background-color:rgb(239 246 255/var(--tw-bg-opacity,1))}.bg-\[\#f8fafc\]{--tw-bg-opacity:1;background-color:rgb(248 250 252/var(--tw-bg-opacity,1))}.bg-\[\#fffbeb\]{--tw-bg-opacity:1;background-color:rgb(255 251 235/var(--tw-bg-opacity,1))}.bg-amber-100{--tw-bg-opacity:1;background-color:rgb(254 243 199/var(--tw-bg-opacity,1))}.bg-amber-200{--tw-bg-opacity:1;background-color:rgb(253 230 138/var(--tw-bg-opacity,1))}.bg-amber-50{--tw-bg-opacity:1;background-color:rgb(255 251 235/var(--tw-bg-opacity,1))}.bg-amber-500{--tw-bg-opacity:1;background-color:rgb(245 158 11/var(--tw-bg-opacity,1))}.bg-blue-100{--tw-bg-opacity:1;background-color:rgb(219 234 254/var(--tw-bg-opacity,1))}.bg-blue-50{--tw-bg-opacity:1;background-color:rgb(239 246 255/var(--tw-bg-opacity,1))}.bg-blue-50\/25{background-color:rgba(239,246,255,.25)}.bg-blue-50\/40{background-color:rgba(239,246,255,.4)}.bg-blue-50\/70{background-color:rgba(239,246,255,.7)}.bg-blue-50\/80{background-color:rgba(239,246,255,.8)}.bg-emerald-100{--tw-bg-opacity:1;background-color:rgb(209 250 229/var(--tw-bg-opacity,1))}.bg-emerald-50{--tw-bg-opacity:1;background-color:rgb(236 253 245/var(--tw-bg-opacity,1))}.bg-emerald-500{--tw-bg-opacity:1;background-color:rgb(16 185 129/var(--tw-bg-opacity,1))}.bg-red-100{--tw-bg-opacity:1;background-color:rgb(254 226 226/var(--tw-bg-opacity,1))}.bg-red-50{--tw-bg-opacity:1;background-color:rgb(254 242 242/var(--tw-bg-opacity,1))}.bg-red-50\/50{background-color:hsla(0,86%,97%,.5)}.bg-red-50\/70{background-color:hsla(0,86%,97%,.7)}.bg-red-500{--tw-bg-opacity:1;background-color:rgb(239 68 68/var(--tw-bg-opacity,1))}.bg-slate-100{--tw-bg-opacity:1;background-color:rgb(241 245 249/var(--tw-bg-opacity,1))}.bg-slate-200{--tw-bg-opacity:1;background-color:rgb(226 232 240/var(--tw-bg-opacity,1))}.bg-slate-50{--tw-bg-opacity:1;background-color:rgb(248 250 252/var(--tw-bg-opacity,1))}.bg-slate-50\/40{background-color:rgba(248,250,252,.4)}.bg-slate-50\/70{background-color:rgba(248,250,252,.7)}.bg-slate-900\/50{background-color:rgba(15,23,42,.5)}.bg-slate-900\/60{background-color:rgba(15,23,42,.6)}.bg-slate-900\/75{background-color:rgba(15,23,42,.75)}.bg-white{--tw-bg-opacity:1;background-color:rgb(255 255 255/var(--tw-bg-opacity,1))}.bg-white\/10{background-color:hsla(0,0%,100%,.1)}.bg-white\/15{background-color:hsla(0,0%,100%,.15)}.bg-gradient-to-b{background-image:linear-gradient(to bottom,var(--tw-gradient-stops))}.bg-gradient-to-br{background-image:linear-gradient(to bottom right,var(--tw-gradient-stops))}.from-\[\#065F46\]{--tw-gradient-from:#065f46 var(--tw-gradient-from-position);--tw-gradient-to:rgba(6,95,70,0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from),var(--tw-gradient-to)}.from-\[\#0F2C59\]{--tw-gradient-from:#0f2c59 var(--tw-gradient-from-position);--tw-gradient-to:rgba(15,44,89,0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from),var(--tw-gradient-to)}.from-\[\#1E3A8A\]{--tw-gradient-from:#1e3a8a var(--tw-gradient-from-position);--tw-gradient-to:rgba(30,58,138,0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from),var(--tw-gradient-to)}.from-\[\#1E56A0\]{--tw-gradient-from:#1e56a0 var(--tw-gradient-from-position);--tw-gradient-to:rgba(30,86,160,0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from),var(--tw-gradient-to)}.from-slate-50\/70{--tw-gradient-from:rgba(248,250,252,.7) var(--tw-gradient-from-position);--tw-gradient-to:rgba(248,250,252,0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from),var(--tw-gradient-to)}.via-white{--tw-gradient-to:hsla(0,0%,100%,0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from),#fff var(--tw-gradient-via-position),var(--tw-gradient-to)}.to-\[\#0284C7\]{--tw-gradient-to:#0284c7 var(--tw-gradient-to-position)}.to-\[\#10B981\]{--tw-gradient-to:#10b981 var(--tw-gradient-to-position)}.to-\[\#1E56A0\]{--tw-gradient-to:#1e56a0 var(--tw-gradient-to-position)}.to-\[\#2563EB\]{--tw-gradient-to:#2563eb var(--tw-gradient-to-position)}.to-\[\#334155\]{--tw-gradient-to:#334155 var(--tw-gradient-to-position)}.to-slate-50\/70{--tw-gradient-to:rgba(248,250,252,.7) var(--tw-gradient-to-position)}.object-contain{-o-object-fit:contain;object-fit:contain}.object-cover{-o-object-fit:cover;object-fit:cover}.p-0\.5{padding:.125rem}.p-1{padding:.25rem}.p-12{padding:3rem}.p-2{padding:.5rem}.p-2\.5{padding:.625rem}.p-3{padding:.75rem}.p-3\.5{padding:.875rem}.p-4{padding:1rem}.p-5{padding:1.25rem}.p-6{padding:1.5rem}.p-8{padding:2rem}.px-1{padding-left:.25rem;padding-right:.25rem}.px-1\.5{padding-left:.375rem;padding-right:.375rem}.px-2{padding-left:.5rem;padding-right:.5rem}.px-2\.5{padding-left:.625rem;padding-right:.625rem}.px-3{padding-left:.75rem;padding-right:.75rem}.px-3\.5{padding-left:.875rem;padding-right:.875rem}.px-4{padding-left:1rem;padding-right:1rem}.px-5{padding-left:1.25rem;padding-right:1.25rem}.py-0\.5{padding-top:.125rem;padding-bottom:.125rem}.py-1{padding-top:.25rem;padding-bottom:.25rem}.py-1\.5{padding-top:.375rem;padding-bottom:.375rem}.py-10{padding-top:2.5rem;padding-bottom:2.5rem}.py-2{padding-top:.5rem;padding-bottom:.5rem}.py-2\.5{padding-top:.625rem;padding-bottom:.625rem}.py-3{padding-top:.75rem;padding-bottom:.75rem}.py-3\.5{padding-top:.875rem;padding-bottom:.875rem}.py-5{padding-top:1.25rem;padding-bottom:1.25rem}.py-6{padding-top:1.5rem;padding-bottom:1.5rem}.py-8{padding-top:2rem;padding-bottom:2rem}.pb-3{padding-bottom:.75rem}.pb-3\.5{padding-bottom:.875rem}.pb-4{padding-bottom:1rem}.pl-11{padding-left:2.75rem}.pl-2{padding-left:.5rem}.pl-6{padding-left:1.5rem}.pl-8{padding-left:2rem}.pl-9{padding-left:2.25rem}.pr-1{padding-right:.25rem}.pr-2{padding-right:.5rem}.pr-24{padding-right:6rem}.pr-3{padding-right:.75rem}.pt-1{padding-top:.25rem}.pt-2{padding-top:.5rem}.pt-2\.5{padding-top:.625rem}.pt-3\.5{padding-top:.875rem}.pt-5{padding-top:1.25rem}.text-left{text-align:left}.text-center{text-align:center}.text-right{text-align:right}.align-top{vertical-align:top}.text-2xl{font-size:1.5rem;line-height:2rem}.text-3xl{font-size:1.875rem;line-height:2.25rem}.text-\[10px\]{font-size:10px}.text-\[11px\]{font-size:11px}.text-\[13px\]{font-size:13px}.text-\[9px\]{font-size:9px}.text-base{font-size:1rem;line-height:1.5rem}.text-lg{font-size:1.125rem;line-height:1.75rem}.text-sm{font-size:.875rem;line-height:1.25rem}.text-xl{font-size:1.25rem;line-height:1.75rem}.text-xs{font-size:.75rem;line-height:1rem}.font-black{font-weight:900}.font-bold{font-weight:700}.font-extrabold{font-weight:800}.font-medium{font-weight:500}.font-semibold{font-weight:600}.uppercase{text-transform:uppercase}.leading-none{line-height:1}.leading-relaxed{line-height:1.625}.leading-snug{line-height:1.375}.leading-tight{line-height:1.25}.tracking-wider{letter-spacing:.05em}.tracking-widest{letter-spacing:.1em}.text-\[\#059669\]{--tw-text-opacity:1;color:rgb(5 150 105/var(--tw-text-opacity,1))}.text-\[\#0F2C59\]{--tw-text-opacity:1;color:rgb(15 44 89/var(--tw-text-opacity,1))}.text-\[\#0f172a\]{--tw-text-opacity:1;color:rgb(15 23 42/var(--tw-text-opacity,1))}.text-\[\#10B981\]{--tw-text-opacity:1;color:rgb(16 185 129/var(--tw-text-opacity,1))}.text-\[\#1E56A0\]{--tw-text-opacity:1;color:rgb(30 86 160/var(--tw-text-opacity,1))}.text-\[\#1d4ed8\]{--tw-text-opacity:1;color:rgb(29 78 216/var(--tw-text-opacity,1))}.text-\[\#2563eb\]{--tw-text-opacity:1;color:rgb(37 99 235/var(--tw-text-opacity,1))}.text-\[\#64748B\],.text-\[\#64748b\]{--tw-text-opacity:1;color:rgb(100 116 139/var(--tw-text-opacity,1))}.text-\[\#8B5CF6\]{--tw-text-opacity:1;color:rgb(139 92 246/var(--tw-text-opacity,1))}.text-\[\#EF4444\]{--tw-text-opacity:1;color:rgb(239 68 68/var(--tw-text-opacity,1))}.text-\[\#F59E0B\]{--tw-text-opacity:1;color:rgb(245 158 11/var(--tw-text-opacity,1))}.text-\[\#F5B800\]{--tw-text-opacity:1;color:rgb(245 184 0/var(--tw-text-opacity,1))}.text-\[\#d97706\]{--tw-text-opacity:1;color:rgb(217 119 6/var(--tw-text-opacity,1))}.text-\[\#ef4444\]{--tw-text-opacity:1;color:rgb(239 68 68/var(--tw-text-opacity,1))}.text-amber-600{--tw-text-opacity:1;color:rgb(217 119 6/var(--tw-text-opacity,1))}.text-amber-700{--tw-text-opacity:1;color:rgb(180 83 9/var(--tw-text-opacity,1))}.text-amber-800{--tw-text-opacity:1;color:rgb(146 64 14/var(--tw-text-opacity,1))}.text-amber-900{--tw-text-opacity:1;color:rgb(120 53 15/var(--tw-text-opacity,1))}.text-blue-100{--tw-text-opacity:1;color:rgb(219 234 254/var(--tw-text-opacity,1))}.text-blue-200{--tw-text-opacity:1;color:rgb(191 219 254/var(--tw-text-opacity,1))}.text-blue-900{--tw-text-opacity:1;color:rgb(30 58 138/var(--tw-text-opacity,1))}.text-emerald-600{--tw-text-opacity:1;color:rgb(5 150 105/var(--tw-text-opacity,1))}.text-emerald-700{--tw-text-opacity:1;color:rgb(4 120 87/var(--tw-text-opacity,1))}.text-emerald-800{--tw-text-opacity:1;color:rgb(6 95 70/var(--tw-text-opacity,1))}.text-emerald-900{--tw-text-opacity:1;color:rgb(6 78 59/var(--tw-text-opacity,1))}.text-red-700{--tw-text-opacity:1;color:rgb(185 28 28/var(--tw-text-opacity,1))}.text-red-800{--tw-text-opacity:1;color:rgb(153 27 27/var(--tw-text-opacity,1))}.text-slate-300{--tw-text-opacity:1;color:rgb(203 213 225/var(--tw-text-opacity,1))}.text-slate-400{--tw-text-opacity:1;color:rgb(148 163 184/var(--tw-text-opacity,1))}.text-slate-500{--tw-text-opacity:1;color:rgb(100 116 139/var(--tw-text-opacity,1))}.text-slate-600{--tw-text-opacity:1;color:rgb(71 85 105/var(--tw-text-opacity,1))}.text-slate-700{--tw-text-opacity:1;color:rgb(51 65 85/var(--tw-text-opacity,1))}.text-slate-800{--tw-text-opacity:1;color:rgb(30 41 59/var(--tw-text-opacity,1))}.text-slate-900{--tw-text-opacity:1;color:rgb(15 23 42/var(--tw-text-opacity,1))}.text-white{--tw-text-opacity:1;color:rgb(255 255 255/var(--tw-text-opacity,1))}.line-through{text-decoration-line:line-through}.antialiased{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}.accent-\[\#1E56A0\]{accent-color:#1e56a0}.opacity-0{opacity:0}.opacity-85{opacity:.85}.opacity-90{opacity:.9}.shadow{--tw-shadow:0 1px 3px 0 rgba(0,0,0,.1),0 1px 2px -1px rgba(0,0,0,.1);--tw-shadow-colored:0 1px 3px 0 var(--tw-shadow-color),0 1px 2px -1px var(--tw-shadow-color)}.shadow,.shadow-2xl{box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.shadow-2xl{--tw-shadow:0 25px 50px -12px rgba(0,0,0,.25);--tw-shadow-colored:0 25px 50px -12px var(--tw-shadow-color)}.shadow-\[2px_0_5px_-2px_rgba\(0\2c 0\2c 0\2c 0\.06\)\]{--tw-shadow:2px 0 5px -2px rgba(0,0,0,.06);--tw-shadow-colored:2px 0 5px -2px var(--tw-shadow-color)}.shadow-\[2px_0_5px_-2px_rgba\(0\2c 0\2c 0\2c 0\.06\)\],.shadow-md{box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.shadow-md{--tw-shadow:0 4px 6px -1px rgba(0,0,0,.1),0 2px 4px -2px rgba(0,0,0,.1);--tw-shadow-colored:0 4px 6px -1px var(--tw-shadow-color),0 2px 4px -2px var(--tw-shadow-color)}.shadow-sm{--tw-shadow:0 1px 2px 0 rgba(0,0,0,.05);--tw-shadow-colored:0 1px 2px 0 var(--tw-shadow-color)}.shadow-sm,.shadow-xl{box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.shadow-xl{--tw-shadow:0 20px 25px -5px rgba(0,0,0,.1),0 8px 10px -6px rgba(0,0,0,.1);--tw-shadow-colored:0 20px 25px -5px var(--tw-shadow-color),0 8px 10px -6px var(--tw-shadow-color)}.ring-1{--tw-ring-offset-shadow:var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);--tw-ring-shadow:var(--tw-ring-inset) 0 0 0 calc(1px + var(--tw-ring-offset-width)) var(--tw-ring-color)}.ring-1,.ring-2{box-shadow:var(--tw-ring-offset-shadow),var(--tw-ring-shadow),var(--tw-shadow,0 0 #0000)}.ring-2{--tw-ring-offset-shadow:var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);--tw-ring-shadow:var(--tw-ring-inset) 0 0 0 calc(2px + var(--tw-ring-offset-width)) var(--tw-ring-color)}.ring-\[\#1E56A0\]{--tw-ring-opacity:1;--tw-ring-color:rgb(30 86 160/var(--tw-ring-opacity,1))}.ring-\[\#1E56A0\]\/25{--tw-ring-color:rgba(30,86,160,.25)}.ring-amber-400{--tw-ring-opacity:1;--tw-ring-color:rgb(251 191 36/var(--tw-ring-opacity,1))}.ring-slate-300{--tw-ring-opacity:1;--tw-ring-color:rgb(203 213 225/var(--tw-ring-opacity,1))}.ring-offset-2{--tw-ring-offset-width:2px}.filter{filter:var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}.transition{transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,-webkit-backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter,-webkit-backdrop-filter;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.transition-all{transition-property:all;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.transition-colors{transition-property:color,background-color,border-color,text-decoration-color,fill,stroke;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.transition-transform{transition-property:transform;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.duration-300{transition-duration:.3s}.\[-\:\#\.\]{-:#.}.selection\:bg-\[\#1E56A0\]\/20 ::-moz-selection{background-color:rgba(30,86,160,.2)}.selection\:bg-\[\#1E56A0\]\/20 ::selection{background-color:rgba(30,86,160,.2)}.selection\:text-\[\#0F2C59\] ::-moz-selection{--tw-text-opacity:1;color:rgb(15 44 89/var(--tw-text-opacity,1))}.selection\:text-\[\#0F2C59\] ::selection{--tw-text-opacity:1;color:rgb(15 44 89/var(--tw-text-opacity,1))}.selection\:bg-\[\#1E56A0\]\/20::-moz-selection{background-color:rgba(30,86,160,.2)}.selection\:bg-\[\#1E56A0\]\/20::selection{background-color:rgba(30,86,160,.2)}.selection\:text-\[\#0F2C59\]::-moz-selection{--tw-text-opacity:1;color:rgb(15 44 89/var(--tw-text-opacity,1))}.selection\:text-\[\#0F2C59\]::selection{--tw-text-opacity:1;color:rgb(15 44 89/var(--tw-text-opacity,1))}.placeholder\:font-medium::-moz-placeholder{font-weight:500}.placeholder\:font-medium::placeholder{font-weight:500}.placeholder\:text-slate-400::-moz-placeholder{--tw-text-opacity:1;color:rgb(148 163 184/var(--tw-text-opacity,1))}.placeholder\:text-slate-400::placeholder{--tw-text-opacity:1;color:rgb(148 163 184/var(--tw-text-opacity,1))}.hover\:border-\[\#1E56A0\]:hover{--tw-border-opacity:1;border-color:rgb(30 86 160/var(--tw-border-opacity,1))}.hover\:border-amber-300:hover{--tw-border-opacity:1;border-color:rgb(252 211 77/var(--tw-border-opacity,1))}.hover\:border-slate-300:hover{--tw-border-opacity:1;border-color:rgb(203 213 225/var(--tw-border-opacity,1))}.hover\:bg-\[\#0F2C59\]:hover{--tw-bg-opacity:1;background-color:rgb(15 44 89/var(--tw-bg-opacity,1))}.hover\:bg-\[\#1E56A0\]:hover{--tw-bg-opacity:1;background-color:rgb(30 86 160/var(--tw-bg-opacity,1))}.hover\:bg-amber-200:hover{--tw-bg-opacity:1;background-color:rgb(253 230 138/var(--tw-bg-opacity,1))}.hover\:bg-amber-50\/70:hover{background-color:rgba(255,251,235,.7)}.hover\:bg-blue-100:hover{--tw-bg-opacity:1;background-color:rgb(219 234 254/var(--tw-bg-opacity,1))}.hover\:bg-blue-200:hover{--tw-bg-opacity:1;background-color:rgb(191 219 254/var(--tw-bg-opacity,1))}.hover\:bg-blue-50\/30:hover{background-color:rgba(239,246,255,.3)}.hover\:bg-blue-50\/40:hover{background-color:rgba(239,246,255,.4)}.hover\:bg-blue-50\/50:hover{background-color:rgba(239,246,255,.5)}.hover\:bg-emerald-100:hover{--tw-bg-opacity:1;background-color:rgb(209 250 229/var(--tw-bg-opacity,1))}.hover\:bg-emerald-200:hover{--tw-bg-opacity:1;background-color:rgb(167 243 208/var(--tw-bg-opacity,1))}.hover\:bg-emerald-600:hover{--tw-bg-opacity:1;background-color:rgb(5 150 105/var(--tw-bg-opacity,1))}.hover\:bg-red-100:hover{--tw-bg-opacity:1;background-color:rgb(254 226 226/var(--tw-bg-opacity,1))}.hover\:bg-red-600:hover{--tw-bg-opacity:1;background-color:rgb(220 38 38/var(--tw-bg-opacity,1))}.hover\:bg-slate-200:hover{--tw-bg-opacity:1;background-color:rgb(226 232 240/var(--tw-bg-opacity,1))}.hover\:bg-slate-50:hover{--tw-bg-opacity:1;background-color:rgb(248 250 252/var(--tw-bg-opacity,1))}.hover\:bg-slate-50\/70:hover{background-color:rgba(248,250,252,.7)}.hover\:bg-slate-50\/90:hover{background-color:rgba(248,250,252,.9)}.hover\:bg-white:hover{--tw-bg-opacity:1;background-color:rgb(255 255 255/var(--tw-bg-opacity,1))}.hover\:bg-white\/20:hover{background-color:hsla(0,0%,100%,.2)}.hover\:bg-white\/25:hover{background-color:hsla(0,0%,100%,.25)}.hover\:text-\[\#EF4444\]:hover{--tw-text-opacity:1;color:rgb(239 68 68/var(--tw-text-opacity,1))}.hover\:text-slate-600:hover{--tw-text-opacity:1;color:rgb(71 85 105/var(--tw-text-opacity,1))}.hover\:text-slate-900:hover{--tw-text-opacity:1;color:rgb(15 23 42/var(--tw-text-opacity,1))}.hover\:underline:hover{text-decoration-line:underline}.hover\:shadow-md:hover{--tw-shadow:0 4px 6px -1px rgba(0,0,0,.1),0 2px 4px -2px rgba(0,0,0,.1);--tw-shadow-colored:0 4px 6px -1px var(--tw-shadow-color),0 2px 4px -2px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.focus\:border-\[\#1E56A0\]:focus{--tw-border-opacity:1;border-color:rgb(30 86 160/var(--tw-border-opacity,1))}.focus\:bg-white:focus{--tw-bg-opacity:1;background-color:rgb(255 255 255/var(--tw-bg-opacity,1))}.focus\:outline-none:focus{outline:2px solid transparent;outline-offset:2px}.focus\:ring-2:focus{--tw-ring-offset-shadow:var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);--tw-ring-shadow:var(--tw-ring-inset) 0 0 0 calc(2px + var(--tw-ring-offset-width)) var(--tw-ring-color);box-shadow:var(--tw-ring-offset-shadow),var(--tw-ring-shadow),var(--tw-shadow,0 0 #0000)}.focus\:ring-\[\#1E56A0\]:focus{--tw-ring-opacity:1;--tw-ring-color:rgb(30 86 160/var(--tw-ring-opacity,1))}.group:hover .group-hover\:scale-110{--tw-scale-x:1.1;--tw-scale-y:1.1;transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}@media (min-width:640px){.sm\:col-span-1{grid-column:span 1/span 1}.sm\:col-span-2{grid-column:span 2/span 2}.sm\:block{display:block}.sm\:inline{display:inline}.sm\:inline-flex{display:inline-flex}.sm\:h-16{height:4rem}.sm\:w-16{width:4rem}.sm\:w-\[38\%\]{width:38%}.sm\:grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.sm\:grid-cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}.sm\:grid-cols-4{grid-template-columns:repeat(4,minmax(0,1fr))}.sm\:flex-row{flex-direction:row}.sm\:flex-nowrap{flex-wrap:nowrap}.sm\:items-center{align-items:center}.sm\:self-center{align-self:center}.sm\:p-4{padding:1rem}.sm\:p-5{padding:1.25rem}.sm\:p-6{padding:1.5rem}.sm\:p-8{padding:2rem}.sm\:px-6{padding-left:1.5rem;padding-right:1.5rem}.sm\:text-3xl{font-size:1.875rem;line-height:2.25rem}.sm\:text-base{font-size:1rem;line-height:1.5rem}.sm\:text-lg{font-size:1.125rem;line-height:1.75rem}.sm\:text-sm{font-size:.875rem;line-height:1.25rem}.sm\:text-xl{font-size:1.25rem;line-height:1.75rem}}@media (min-width:768px){.md\:col-span-3{grid-column:span 3/span 3}.md\:col-span-4{grid-column:span 4/span 4}.md\:col-span-5{grid-column:span 5/span 5}.md\:grid-cols-12{grid-template-columns:repeat(12,minmax(0,1fr))}.md\:grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.md\:grid-cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}.md\:grid-cols-4{grid-template-columns:repeat(4,minmax(0,1fr))}}@media (min-width:1024px){.lg\:col-span-2{grid-column:span 2/span 2}.lg\:col-span-3{grid-column:span 3/span 3}.lg\:col-span-4{grid-column:span 4/span 4}.lg\:col-span-5{grid-column:span 5/span 5}.lg\:col-span-7{grid-column:span 7/span 7}.lg\:w-\[46\%\]{width:46%}.lg\:grid-cols-12{grid-template-columns:repeat(12,minmax(0,1fr))}.lg\:grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.lg\:grid-cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}.lg\:grid-cols-4{grid-template-columns:repeat(4,minmax(0,1fr))}.lg\:grid-cols-5{grid-template-columns:repeat(5,minmax(0,1fr))}.lg\:flex-row{flex-direction:row}.lg\:items-center{align-items:center}.lg\:px-8{padding-left:2rem;padding-right:2rem}}</style>
+    <style id="tailwind-build">*,:after,:before{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/*! tailwindcss v3.4.19 | MIT License | https://tailwindcss.com*/*,:after,:before{box-sizing:border-box;border:0 solid #e5e7eb}:after,:before{--tw-content:""}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;-o-tab-size:4;tab-size:4;font-family:ui-sans-serif,system-ui,sans-serif,Apple Color Emoji,Segoe UI Emoji,Segoe UI Symbol,Noto Color Emoji;font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,Liberation Mono,Courier New,monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0}fieldset,legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::-moz-placeholder,textarea::-moz-placeholder{opacity:1;color:#9ca3af}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.container{width:100%}@media (min-width:640px){.container{max-width:640px}}@media (min-width:768px){.container{max-width:768px}}@media (min-width:1024px){.container{max-width:1024px}}@media (min-width:1280px){.container{max-width:1280px}}@media (min-width:1536px){.container{max-width:1536px}}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border-width:0}.pointer-events-none{pointer-events:none}.pointer-events-auto{pointer-events:auto}.visible{visibility:visible}.static{position:static}.fixed{position:fixed}.absolute{position:absolute}.relative{position:relative}.sticky{position:sticky}.inset-0{inset:0}.-bottom-1{bottom:-.25rem}.-right-1{right:-.25rem}.-top-1{top:-.25rem}.bottom-5{bottom:1.25rem}.left-0{left:0}.left-3{left:.75rem}.left-3\.5{left:.875rem}.left-4{left:1rem}.right-2{right:.5rem}.right-3{right:.75rem}.right-5{right:1.25rem}.top-0{top:0}.top-1\/2{top:50%}.z-10{z-index:10}.z-20{z-index:20}.z-30{z-index:30}.z-40{z-index:40}.z-50{z-index:50}.z-\[1\]{z-index:1}.z-\[45\]{z-index:45}.col-span-2{grid-column:span 2/span 2}.col-span-3{grid-column:span 3/span 3}.col-span-full{grid-column:1/-1}.mx-1{margin-left:.25rem;margin-right:.25rem}.mx-auto{margin-left:auto;margin-right:auto}.my-4{margin-top:1rem;margin-bottom:1rem}.my-6{margin-top:1.5rem;margin-bottom:1.5rem}.my-auto{margin-top:auto;margin-bottom:auto}.-mt-2{margin-top:-.5rem}.mb-0\.5{margin-bottom:.125rem}.mb-1{margin-bottom:.25rem}.mb-1\.5{margin-bottom:.375rem}.mb-2{margin-bottom:.5rem}.mb-20{margin-bottom:5rem}.mb-3{margin-bottom:.75rem}.mb-4{margin-bottom:1rem}.mb-5{margin-bottom:1.25rem}.mb-6{margin-bottom:1.5rem}.ml-0\.5{margin-left:.125rem}.ml-1{margin-left:.25rem}.ml-5{margin-left:1.25rem}.ml-auto{margin-left:auto}.mr-0\.5{margin-right:.125rem}.mr-1{margin-right:.25rem}.mr-1\.5{margin-right:.375rem}.mt-0\.5{margin-top:.125rem}.mt-1{margin-top:.25rem}.mt-1\.5{margin-top:.375rem}.mt-10{margin-top:2.5rem}.mt-2{margin-top:.5rem}.mt-2\.5{margin-top:.625rem}.mt-20{margin-top:5rem}.mt-3{margin-top:.75rem}.mt-4{margin-top:1rem}.mt-auto{margin-top:auto}.line-clamp-2{overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2}.block{display:block}.inline-block{display:inline-block}.inline{display:inline}.flex{display:flex}.inline-flex{display:inline-flex}.table{display:table}.\!grid{display:grid!important}.grid{display:grid}.hidden{display:none}.h-1\.5{height:.375rem}.h-10{height:2.5rem}.h-11{height:2.75rem}.h-12{height:3rem}.h-14{height:3.5rem}.h-2{height:.5rem}.h-2\.5{height:.625rem}.h-24{height:6rem}.h-4{height:1rem}.h-5{height:1.25rem}.h-6{height:1.5rem}.h-7{height:1.75rem}.h-8{height:2rem}.h-9{height:2.25rem}.h-\[270px\]{height:270px}.h-\[300px\]{height:300px}.h-\[320px\]{height:320px}.h-\[360px\]{height:360px}.h-full{height:100%}.max-h-56{max-height:14rem}.max-h-\[250px\]{max-height:250px}.max-h-\[50vh\]{max-height:50vh}.max-h-\[60vh\]{max-height:60vh}.max-h-\[650px\]{max-height:650px}.max-h-\[680px\]{max-height:680px}.max-h-\[70vh\]{max-height:70vh}.min-h-screen{min-height:100vh}.w-1\.5{width:.375rem}.w-10{width:2.5rem}.w-11{width:2.75rem}.w-12{width:3rem}.w-14{width:3.5rem}.w-2\.5{width:.625rem}.w-20{width:5rem}.w-24{width:6rem}.w-28{width:7rem}.w-3{width:.75rem}.w-32{width:8rem}.w-36{width:9rem}.w-4{width:1rem}.w-6{width:1.5rem}.w-7{width:1.75rem}.w-8{width:2rem}.w-9{width:2.25rem}.w-\[22\%\]{width:22%}.w-\[66px\]{width:66px}.w-\[86px\]{width:86px}.w-auto{width:auto}.w-full{width:100%}.w-px{width:1px}.min-w-0{min-width:0}.min-w-\[1040px\]{min-width:1040px}.min-w-\[115px\]{min-width:115px}.min-w-\[132px\]{min-width:132px}.min-w-\[180px\]{min-width:180px}.min-w-\[185px\]{min-width:185px}.min-w-\[190px\]{min-width:190px}.min-w-\[200px\]{min-width:200px}.min-w-\[210px\]{min-width:210px}.min-w-\[220px\]{min-width:220px}.min-w-\[230px\]{min-width:230px}.min-w-\[235px\]{min-width:235px}.min-w-\[240px\]{min-width:240px}.min-w-\[290px\]{min-width:290px}.max-w-2xl{max-width:42rem}.max-w-3xl{max-width:48rem}.max-w-4xl{max-width:56rem}.max-w-5xl{max-width:64rem}.max-w-6xl{max-width:72rem}.max-w-7xl{max-width:80rem}.max-w-\[110px\]{max-width:110px}.max-w-lg{max-width:32rem}.max-w-md{max-width:28rem}.max-w-sm{max-width:24rem}.max-w-xl{max-width:36rem}.flex-1{flex:1 1 0%}.shrink-0{flex-shrink:0}.border-collapse{border-collapse:collapse}.border-separate{border-collapse:separate}.-translate-y-1\/2{--tw-translate-y:-50%}.-translate-y-1\/2,.translate-y-2{transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.translate-y-2{--tw-translate-y:0.5rem}.rotate-180{--tw-rotate:180deg}.rotate-180,.transform{transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}@keyframes spin{to{transform:rotate(1turn)}}.animate-spin{animation:spin 1s linear infinite}.cursor-pointer{cursor:pointer}.select-none{-webkit-user-select:none;-moz-user-select:none;user-select:none}.select-all{-webkit-user-select:all;-moz-user-select:all;user-select:all}.resize{resize:both}.list-disc{list-style-type:disc}.grid-cols-1{grid-template-columns:repeat(1,minmax(0,1fr))}.grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.grid-cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}.grid-cols-4{grid-template-columns:repeat(4,minmax(0,1fr))}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.items-start{align-items:flex-start}.items-center{align-items:center}.items-baseline{align-items:baseline}.items-stretch{align-items:stretch}.justify-end{justify-content:flex-end}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-1{gap:.25rem}.gap-1\.5{gap:.375rem}.gap-2{gap:.5rem}.gap-2\.5{gap:.625rem}.gap-3{gap:.75rem}.gap-3\.5{gap:.875rem}.gap-4{gap:1rem}.gap-5{gap:1.25rem}.gap-6{gap:1.5rem}.gap-x-2{-moz-column-gap:.5rem;column-gap:.5rem}.gap-x-3{-moz-column-gap:.75rem;column-gap:.75rem}.gap-y-0\.5{row-gap:.125rem}.gap-y-1{row-gap:.25rem}.space-y-0\.5>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.125rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.125rem*var(--tw-space-y-reverse))}.space-y-1>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.25rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.25rem*var(--tw-space-y-reverse))}.space-y-1\.5>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.375rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.375rem*var(--tw-space-y-reverse))}.space-y-2>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.5rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.5rem*var(--tw-space-y-reverse))}.space-y-2\.5>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.625rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.625rem*var(--tw-space-y-reverse))}.space-y-3>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.75rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.75rem*var(--tw-space-y-reverse))}.space-y-3\.5>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.875rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.875rem*var(--tw-space-y-reverse))}.space-y-4>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1rem*var(--tw-space-y-reverse))}.space-y-5>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1.25rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1.25rem*var(--tw-space-y-reverse))}.space-y-6>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1.5rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1.5rem*var(--tw-space-y-reverse))}.divide-y>:not([hidden])~:not([hidden]){--tw-divide-y-reverse:0;border-top-width:calc(1px*(1 - var(--tw-divide-y-reverse)));border-bottom-width:calc(1px*var(--tw-divide-y-reverse))}.divide-slate-100>:not([hidden])~:not([hidden]){--tw-divide-opacity:1;border-color:rgb(241 245 249/var(--tw-divide-opacity,1))}.divide-slate-200>:not([hidden])~:not([hidden]){--tw-divide-opacity:1;border-color:rgb(226 232 240/var(--tw-divide-opacity,1))}.self-start{align-self:flex-start}.self-end{align-self:flex-end}.overflow-hidden{overflow:hidden}.overflow-x-auto{overflow-x:auto}.overflow-y-auto{overflow-y:auto}.truncate{overflow:hidden;text-overflow:ellipsis}.truncate,.whitespace-nowrap{white-space:nowrap}.break-words{overflow-wrap:break-word}.break-all{word-break:break-all}.rounded{border-radius:.25rem}.rounded-2xl{border-radius:1rem}.rounded-full{border-radius:9999px}.rounded-lg{border-radius:.5rem}.rounded-md{border-radius:.375rem}.rounded-sm{border-radius:.125rem}.rounded-xl{border-radius:.75rem}.border{border-width:1px}.border-2{border-width:2px}.border-4{border-width:4px}.border-y{border-top-width:1px}.border-b,.border-y{border-bottom-width:1px}.border-b-\[3px\]{border-bottom-width:3px}.border-l{border-left-width:1px}.border-l-4{border-left-width:4px}.border-r{border-right-width:1px}.border-t{border-top-width:1px}.border-dashed{border-style:dashed}.border-\[\#0F2C59\]{--tw-border-opacity:1;border-color:rgb(15 44 89/var(--tw-border-opacity,1))}.border-\[\#10B981\]{--tw-border-opacity:1;border-color:rgb(16 185 129/var(--tw-border-opacity,1))}.border-\[\#1E56A0\]{--tw-border-opacity:1;border-color:rgb(30 86 160/var(--tw-border-opacity,1))}.border-\[\#1d4ed8\]{--tw-border-opacity:1;border-color:rgb(29 78 216/var(--tw-border-opacity,1))}.border-\[\#8B5CF6\]{--tw-border-opacity:1;border-color:rgb(139 92 246/var(--tw-border-opacity,1))}.border-\[\#EF4444\]{--tw-border-opacity:1;border-color:rgb(239 68 68/var(--tw-border-opacity,1))}.border-\[\#F5B800\]{--tw-border-opacity:1;border-color:rgb(245 184 0/var(--tw-border-opacity,1))}.border-\[\#e2e8f0\]{--tw-border-opacity:1;border-color:rgb(226 232 240/var(--tw-border-opacity,1))}.border-amber-200{--tw-border-opacity:1;border-color:rgb(253 230 138/var(--tw-border-opacity,1))}.border-amber-200\/70{border-color:hsla(48,97%,77%,.7)}.border-amber-300{--tw-border-opacity:1;border-color:rgb(252 211 77/var(--tw-border-opacity,1))}.border-blue-100{--tw-border-opacity:1;border-color:rgb(219 234 254/var(--tw-border-opacity,1))}.border-blue-200{--tw-border-opacity:1;border-color:rgb(191 219 254/var(--tw-border-opacity,1))}.border-blue-200\/70{border-color:rgba(191,219,254,.7)}.border-blue-300{--tw-border-opacity:1;border-color:rgb(147 197 253/var(--tw-border-opacity,1))}.border-blue-400\/30{border-color:rgba(96,165,250,.3)}.border-emerald-200{--tw-border-opacity:1;border-color:rgb(167 243 208/var(--tw-border-opacity,1))}.border-emerald-200\/70{border-color:rgba(167,243,208,.7)}.border-emerald-300{--tw-border-opacity:1;border-color:rgb(110 231 183/var(--tw-border-opacity,1))}.border-emerald-600{--tw-border-opacity:1;border-color:rgb(5 150 105/var(--tw-border-opacity,1))}.border-red-200{--tw-border-opacity:1;border-color:rgb(254 202 202/var(--tw-border-opacity,1))}.border-red-300{--tw-border-opacity:1;border-color:rgb(252 165 165/var(--tw-border-opacity,1))}.border-red-400{--tw-border-opacity:1;border-color:rgb(248 113 113/var(--tw-border-opacity,1))}.border-slate-100{--tw-border-opacity:1;border-color:rgb(241 245 249/var(--tw-border-opacity,1))}.border-slate-200{--tw-border-opacity:1;border-color:rgb(226 232 240/var(--tw-border-opacity,1))}.border-slate-200\/80{border-color:rgba(226,232,240,.8)}.border-slate-300{--tw-border-opacity:1;border-color:rgb(203 213 225/var(--tw-border-opacity,1))}.border-transparent{border-color:transparent}.border-violet-200{--tw-border-opacity:1;border-color:rgb(221 214 254/var(--tw-border-opacity,1))}.border-white{--tw-border-opacity:1;border-color:rgb(255 255 255/var(--tw-border-opacity,1))}.border-white\/10{border-color:hsla(0,0%,100%,.1)}.border-white\/15{border-color:hsla(0,0%,100%,.15)}.border-white\/20{border-color:hsla(0,0%,100%,.2)}.border-t-transparent{border-top-color:transparent}.bg-\[\#0F2C59\]{--tw-bg-opacity:1;background-color:rgb(15 44 89/var(--tw-bg-opacity,1))}.bg-\[\#0F2C59\]\/10{background-color:rgba(15,44,89,.1)}.bg-\[\#10B981\]{--tw-bg-opacity:1;background-color:rgb(16 185 129/var(--tw-bg-opacity,1))}.bg-\[\#1E56A0\]{--tw-bg-opacity:1;background-color:rgb(30 86 160/var(--tw-bg-opacity,1))}.bg-\[\#EF4444\]{--tw-bg-opacity:1;background-color:rgb(239 68 68/var(--tw-bg-opacity,1))}.bg-\[\#F59E0B\]{--tw-bg-opacity:1;background-color:rgb(245 158 11/var(--tw-bg-opacity,1))}.bg-\[\#ecfdf5\]{--tw-bg-opacity:1;background-color:rgb(236 253 245/var(--tw-bg-opacity,1))}.bg-\[\#eff6ff\]{--tw-bg-opacity:1;background-color:rgb(239 246 255/var(--tw-bg-opacity,1))}.bg-\[\#f8fafc\]{--tw-bg-opacity:1;background-color:rgb(248 250 252/var(--tw-bg-opacity,1))}.bg-\[\#fffbeb\]{--tw-bg-opacity:1;background-color:rgb(255 251 235/var(--tw-bg-opacity,1))}.bg-amber-100{--tw-bg-opacity:1;background-color:rgb(254 243 199/var(--tw-bg-opacity,1))}.bg-amber-200{--tw-bg-opacity:1;background-color:rgb(253 230 138/var(--tw-bg-opacity,1))}.bg-amber-50{--tw-bg-opacity:1;background-color:rgb(255 251 235/var(--tw-bg-opacity,1))}.bg-amber-500{--tw-bg-opacity:1;background-color:rgb(245 158 11/var(--tw-bg-opacity,1))}.bg-blue-100{--tw-bg-opacity:1;background-color:rgb(219 234 254/var(--tw-bg-opacity,1))}.bg-blue-50{--tw-bg-opacity:1;background-color:rgb(239 246 255/var(--tw-bg-opacity,1))}.bg-blue-50\/25{background-color:rgba(239,246,255,.25)}.bg-blue-50\/40{background-color:rgba(239,246,255,.4)}.bg-blue-50\/70{background-color:rgba(239,246,255,.7)}.bg-blue-50\/80{background-color:rgba(239,246,255,.8)}.bg-emerald-100{--tw-bg-opacity:1;background-color:rgb(209 250 229/var(--tw-bg-opacity,1))}.bg-emerald-50{--tw-bg-opacity:1;background-color:rgb(236 253 245/var(--tw-bg-opacity,1))}.bg-emerald-500{--tw-bg-opacity:1;background-color:rgb(16 185 129/var(--tw-bg-opacity,1))}.bg-red-100{--tw-bg-opacity:1;background-color:rgb(254 226 226/var(--tw-bg-opacity,1))}.bg-red-50{--tw-bg-opacity:1;background-color:rgb(254 242 242/var(--tw-bg-opacity,1))}.bg-red-50\/50{background-color:hsla(0,86%,97%,.5)}.bg-red-50\/70{background-color:hsla(0,86%,97%,.7)}.bg-red-500{--tw-bg-opacity:1;background-color:rgb(239 68 68/var(--tw-bg-opacity,1))}.bg-slate-100{--tw-bg-opacity:1;background-color:rgb(241 245 249/var(--tw-bg-opacity,1))}.bg-slate-200{--tw-bg-opacity:1;background-color:rgb(226 232 240/var(--tw-bg-opacity,1))}.bg-slate-50{--tw-bg-opacity:1;background-color:rgb(248 250 252/var(--tw-bg-opacity,1))}.bg-slate-50\/40{background-color:rgba(248,250,252,.4)}.bg-slate-50\/70{background-color:rgba(248,250,252,.7)}.bg-slate-900\/50{background-color:rgba(15,23,42,.5)}.bg-slate-900\/60{background-color:rgba(15,23,42,.6)}.bg-slate-900\/75{background-color:rgba(15,23,42,.75)}.bg-transparent{background-color:transparent}.bg-violet-100{--tw-bg-opacity:1;background-color:rgb(237 233 254/var(--tw-bg-opacity,1))}.bg-violet-50{--tw-bg-opacity:1;background-color:rgb(245 243 255/var(--tw-bg-opacity,1))}.bg-white{--tw-bg-opacity:1;background-color:rgb(255 255 255/var(--tw-bg-opacity,1))}.bg-white\/10{background-color:hsla(0,0%,100%,.1)}.bg-white\/15{background-color:hsla(0,0%,100%,.15)}.bg-white\/95{background-color:hsla(0,0%,100%,.95)}.bg-gradient-to-b{background-image:linear-gradient(to bottom,var(--tw-gradient-stops))}.bg-gradient-to-br{background-image:linear-gradient(to bottom right,var(--tw-gradient-stops))}.from-\[\#065F46\]{--tw-gradient-from:#065f46 var(--tw-gradient-from-position);--tw-gradient-to:rgba(6,95,70,0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from),var(--tw-gradient-to)}.from-\[\#0F2C59\]{--tw-gradient-from:#0f2c59 var(--tw-gradient-from-position);--tw-gradient-to:rgba(15,44,89,0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from),var(--tw-gradient-to)}.from-\[\#1E3A8A\]{--tw-gradient-from:#1e3a8a var(--tw-gradient-from-position);--tw-gradient-to:rgba(30,58,138,0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from),var(--tw-gradient-to)}.from-\[\#1E56A0\]{--tw-gradient-from:#1e56a0 var(--tw-gradient-from-position);--tw-gradient-to:rgba(30,86,160,0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from),var(--tw-gradient-to)}.from-slate-50\/70{--tw-gradient-from:rgba(248,250,252,.7) var(--tw-gradient-from-position);--tw-gradient-to:rgba(248,250,252,0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from),var(--tw-gradient-to)}.via-white{--tw-gradient-to:hsla(0,0%,100%,0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from),#fff var(--tw-gradient-via-position),var(--tw-gradient-to)}.to-\[\#0284C7\]{--tw-gradient-to:#0284c7 var(--tw-gradient-to-position)}.to-\[\#10B981\]{--tw-gradient-to:#10b981 var(--tw-gradient-to-position)}.to-\[\#1E56A0\]{--tw-gradient-to:#1e56a0 var(--tw-gradient-to-position)}.to-\[\#2563EB\]{--tw-gradient-to:#2563eb var(--tw-gradient-to-position)}.to-\[\#334155\]{--tw-gradient-to:#334155 var(--tw-gradient-to-position)}.to-slate-50\/70{--tw-gradient-to:rgba(248,250,252,.7) var(--tw-gradient-to-position)}.object-contain{-o-object-fit:contain;object-fit:contain}.object-cover{-o-object-fit:cover;object-fit:cover}.p-0\.5{padding:.125rem}.p-1{padding:.25rem}.p-1\.5{padding:.375rem}.p-12{padding:3rem}.p-2{padding:.5rem}.p-2\.5{padding:.625rem}.p-3{padding:.75rem}.p-3\.5{padding:.875rem}.p-4{padding:1rem}.p-5{padding:1.25rem}.p-6{padding:1.5rem}.p-8{padding:2rem}.px-1{padding-left:.25rem;padding-right:.25rem}.px-1\.5{padding-left:.375rem;padding-right:.375rem}.px-2{padding-left:.5rem;padding-right:.5rem}.px-2\.5{padding-left:.625rem;padding-right:.625rem}.px-3{padding-left:.75rem;padding-right:.75rem}.px-3\.5{padding-left:.875rem;padding-right:.875rem}.px-4{padding-left:1rem;padding-right:1rem}.px-5{padding-left:1.25rem;padding-right:1.25rem}.py-0\.5{padding-top:.125rem;padding-bottom:.125rem}.py-1{padding-top:.25rem;padding-bottom:.25rem}.py-1\.5{padding-top:.375rem;padding-bottom:.375rem}.py-10{padding-top:2.5rem;padding-bottom:2.5rem}.py-2{padding-top:.5rem;padding-bottom:.5rem}.py-2\.5{padding-top:.625rem;padding-bottom:.625rem}.py-3{padding-top:.75rem;padding-bottom:.75rem}.py-3\.5{padding-top:.875rem;padding-bottom:.875rem}.py-5{padding-top:1.25rem;padding-bottom:1.25rem}.py-6{padding-top:1.5rem;padding-bottom:1.5rem}.py-8{padding-top:2rem;padding-bottom:2rem}.pb-1\.5{padding-bottom:.375rem}.pb-3{padding-bottom:.75rem}.pb-3\.5{padding-bottom:.875rem}.pb-4{padding-bottom:1rem}.pl-11{padding-left:2.75rem}.pl-2{padding-left:.5rem}.pl-3\.5{padding-left:.875rem}.pl-6{padding-left:1.5rem}.pl-8{padding-left:2rem}.pl-9{padding-left:2.25rem}.pr-1{padding-right:.25rem}.pr-10{padding-right:2.5rem}.pr-2{padding-right:.5rem}.pr-24{padding-right:6rem}.pr-3{padding-right:.75rem}.pt-0\.5{padding-top:.125rem}.pt-1{padding-top:.25rem}.pt-2{padding-top:.5rem}.pt-2\.5{padding-top:.625rem}.pt-3{padding-top:.75rem}.pt-3\.5{padding-top:.875rem}.pt-5{padding-top:1.25rem}.text-left{text-align:left}.text-center{text-align:center}.text-right{text-align:right}.align-top{vertical-align:top}.font-mono{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,Liberation Mono,Courier New,monospace}.text-2xl{font-size:1.5rem;line-height:2rem}.text-3xl{font-size:1.875rem;line-height:2.25rem}.text-\[10px\]{font-size:10px}.text-\[11px\]{font-size:11px}.text-\[13px\]{font-size:13px}.text-\[9px\]{font-size:9px}.text-base{font-size:1rem;line-height:1.5rem}.text-lg{font-size:1.125rem;line-height:1.75rem}.text-sm{font-size:.875rem;line-height:1.25rem}.text-xl{font-size:1.25rem;line-height:1.75rem}.text-xs{font-size:.75rem;line-height:1rem}.font-black{font-weight:900}.font-bold{font-weight:700}.font-extrabold{font-weight:800}.font-medium{font-weight:500}.font-semibold{font-weight:600}.uppercase{text-transform:uppercase}.not-italic{font-style:normal}.leading-none{line-height:1}.leading-relaxed{line-height:1.625}.leading-snug{line-height:1.375}.leading-tight{line-height:1.25}.tracking-wider{letter-spacing:.05em}.tracking-widest{letter-spacing:.1em}.text-\[\#059669\]{--tw-text-opacity:1;color:rgb(5 150 105/var(--tw-text-opacity,1))}.text-\[\#0F2C59\]{--tw-text-opacity:1;color:rgb(15 44 89/var(--tw-text-opacity,1))}.text-\[\#0f172a\]{--tw-text-opacity:1;color:rgb(15 23 42/var(--tw-text-opacity,1))}.text-\[\#10B981\]{--tw-text-opacity:1;color:rgb(16 185 129/var(--tw-text-opacity,1))}.text-\[\#1E56A0\]{--tw-text-opacity:1;color:rgb(30 86 160/var(--tw-text-opacity,1))}.text-\[\#1d4ed8\]{--tw-text-opacity:1;color:rgb(29 78 216/var(--tw-text-opacity,1))}.text-\[\#2563eb\]{--tw-text-opacity:1;color:rgb(37 99 235/var(--tw-text-opacity,1))}.text-\[\#64748B\],.text-\[\#64748b\]{--tw-text-opacity:1;color:rgb(100 116 139/var(--tw-text-opacity,1))}.text-\[\#8B5CF6\]{--tw-text-opacity:1;color:rgb(139 92 246/var(--tw-text-opacity,1))}.text-\[\#EF4444\]{--tw-text-opacity:1;color:rgb(239 68 68/var(--tw-text-opacity,1))}.text-\[\#F59E0B\]{--tw-text-opacity:1;color:rgb(245 158 11/var(--tw-text-opacity,1))}.text-\[\#F5B800\]{--tw-text-opacity:1;color:rgb(245 184 0/var(--tw-text-opacity,1))}.text-\[\#d97706\]{--tw-text-opacity:1;color:rgb(217 119 6/var(--tw-text-opacity,1))}.text-\[\#ef4444\]{--tw-text-opacity:1;color:rgb(239 68 68/var(--tw-text-opacity,1))}.text-amber-600{--tw-text-opacity:1;color:rgb(217 119 6/var(--tw-text-opacity,1))}.text-amber-700{--tw-text-opacity:1;color:rgb(180 83 9/var(--tw-text-opacity,1))}.text-amber-800{--tw-text-opacity:1;color:rgb(146 64 14/var(--tw-text-opacity,1))}.text-amber-900{--tw-text-opacity:1;color:rgb(120 53 15/var(--tw-text-opacity,1))}.text-blue-100{--tw-text-opacity:1;color:rgb(219 234 254/var(--tw-text-opacity,1))}.text-blue-200{--tw-text-opacity:1;color:rgb(191 219 254/var(--tw-text-opacity,1))}.text-blue-900{--tw-text-opacity:1;color:rgb(30 58 138/var(--tw-text-opacity,1))}.text-emerald-600{--tw-text-opacity:1;color:rgb(5 150 105/var(--tw-text-opacity,1))}.text-emerald-700{--tw-text-opacity:1;color:rgb(4 120 87/var(--tw-text-opacity,1))}.text-emerald-800{--tw-text-opacity:1;color:rgb(6 95 70/var(--tw-text-opacity,1))}.text-emerald-900{--tw-text-opacity:1;color:rgb(6 78 59/var(--tw-text-opacity,1))}.text-red-600{--tw-text-opacity:1;color:rgb(220 38 38/var(--tw-text-opacity,1))}.text-red-700{--tw-text-opacity:1;color:rgb(185 28 28/var(--tw-text-opacity,1))}.text-red-700\/80{color:rgba(185,28,28,.8)}.text-red-800{--tw-text-opacity:1;color:rgb(153 27 27/var(--tw-text-opacity,1))}.text-slate-300{--tw-text-opacity:1;color:rgb(203 213 225/var(--tw-text-opacity,1))}.text-slate-400{--tw-text-opacity:1;color:rgb(148 163 184/var(--tw-text-opacity,1))}.text-slate-500{--tw-text-opacity:1;color:rgb(100 116 139/var(--tw-text-opacity,1))}.text-slate-600{--tw-text-opacity:1;color:rgb(71 85 105/var(--tw-text-opacity,1))}.text-slate-700{--tw-text-opacity:1;color:rgb(51 65 85/var(--tw-text-opacity,1))}.text-slate-800{--tw-text-opacity:1;color:rgb(30 41 59/var(--tw-text-opacity,1))}.text-slate-900{--tw-text-opacity:1;color:rgb(15 23 42/var(--tw-text-opacity,1))}.text-violet-700{--tw-text-opacity:1;color:rgb(109 40 217/var(--tw-text-opacity,1))}.text-white{--tw-text-opacity:1;color:rgb(255 255 255/var(--tw-text-opacity,1))}.line-through{text-decoration-line:line-through}.decoration-red-300{text-decoration-color:#fca5a5}.antialiased{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}.accent-\[\#1E56A0\]{accent-color:#1e56a0}.opacity-0{opacity:0}.opacity-70{opacity:.7}.opacity-85{opacity:.85}.opacity-90{opacity:.9}.shadow{--tw-shadow:0 1px 3px 0 rgba(0,0,0,.1),0 1px 2px -1px rgba(0,0,0,.1);--tw-shadow-colored:0 1px 3px 0 var(--tw-shadow-color),0 1px 2px -1px var(--tw-shadow-color)}.shadow,.shadow-2xl{box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.shadow-2xl{--tw-shadow:0 25px 50px -12px rgba(0,0,0,.25);--tw-shadow-colored:0 25px 50px -12px var(--tw-shadow-color)}.shadow-\[2px_0_5px_-2px_rgba\(0\2c 0\2c 0\2c 0\.06\)\]{--tw-shadow:2px 0 5px -2px rgba(0,0,0,.06);--tw-shadow-colored:2px 0 5px -2px var(--tw-shadow-color)}.shadow-\[2px_0_5px_-2px_rgba\(0\2c 0\2c 0\2c 0\.06\)\],.shadow-md{box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.shadow-md{--tw-shadow:0 4px 6px -1px rgba(0,0,0,.1),0 2px 4px -2px rgba(0,0,0,.1);--tw-shadow-colored:0 4px 6px -1px var(--tw-shadow-color),0 2px 4px -2px var(--tw-shadow-color)}.shadow-sm{--tw-shadow:0 1px 2px 0 rgba(0,0,0,.05);--tw-shadow-colored:0 1px 2px 0 var(--tw-shadow-color)}.shadow-sm,.shadow-xl{box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.shadow-xl{--tw-shadow:0 20px 25px -5px rgba(0,0,0,.1),0 8px 10px -6px rgba(0,0,0,.1);--tw-shadow-colored:0 20px 25px -5px var(--tw-shadow-color),0 8px 10px -6px var(--tw-shadow-color)}.ring-1{--tw-ring-offset-shadow:var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);--tw-ring-shadow:var(--tw-ring-inset) 0 0 0 calc(1px + var(--tw-ring-offset-width)) var(--tw-ring-color)}.ring-1,.ring-2{box-shadow:var(--tw-ring-offset-shadow),var(--tw-ring-shadow),var(--tw-shadow,0 0 #0000)}.ring-2{--tw-ring-offset-shadow:var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);--tw-ring-shadow:var(--tw-ring-inset) 0 0 0 calc(2px + var(--tw-ring-offset-width)) var(--tw-ring-color)}.ring-\[\#1E56A0\]{--tw-ring-opacity:1;--tw-ring-color:rgb(30 86 160/var(--tw-ring-opacity,1))}.ring-\[\#1E56A0\]\/25{--tw-ring-color:rgba(30,86,160,.25)}.ring-amber-400{--tw-ring-opacity:1;--tw-ring-color:rgb(251 191 36/var(--tw-ring-opacity,1))}.ring-slate-300{--tw-ring-opacity:1;--tw-ring-color:rgb(203 213 225/var(--tw-ring-opacity,1))}.ring-offset-2{--tw-ring-offset-width:2px}.filter{filter:var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}.transition{transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,-webkit-backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter,-webkit-backdrop-filter;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.transition-all{transition-property:all;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.transition-colors{transition-property:color,background-color,border-color,text-decoration-color,fill,stroke;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.transition-transform{transition-property:transform;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.duration-300{transition-duration:.3s}.\[-\:\#\.\]{-:#.}.selection\:bg-\[\#1E56A0\]\/20 ::-moz-selection{background-color:rgba(30,86,160,.2)}.selection\:bg-\[\#1E56A0\]\/20 ::selection{background-color:rgba(30,86,160,.2)}.selection\:text-\[\#0F2C59\] ::-moz-selection{--tw-text-opacity:1;color:rgb(15 44 89/var(--tw-text-opacity,1))}.selection\:text-\[\#0F2C59\] ::selection{--tw-text-opacity:1;color:rgb(15 44 89/var(--tw-text-opacity,1))}.selection\:bg-\[\#1E56A0\]\/20::-moz-selection{background-color:rgba(30,86,160,.2)}.selection\:bg-\[\#1E56A0\]\/20::selection{background-color:rgba(30,86,160,.2)}.selection\:text-\[\#0F2C59\]::-moz-selection{--tw-text-opacity:1;color:rgb(15 44 89/var(--tw-text-opacity,1))}.selection\:text-\[\#0F2C59\]::selection{--tw-text-opacity:1;color:rgb(15 44 89/var(--tw-text-opacity,1))}.placeholder\:font-medium::-moz-placeholder{font-weight:500}.placeholder\:font-medium::placeholder{font-weight:500}.placeholder\:text-slate-400::-moz-placeholder{--tw-text-opacity:1;color:rgb(148 163 184/var(--tw-text-opacity,1))}.placeholder\:text-slate-400::placeholder{--tw-text-opacity:1;color:rgb(148 163 184/var(--tw-text-opacity,1))}.hover\:border-\[\#1E56A0\]:hover{--tw-border-opacity:1;border-color:rgb(30 86 160/var(--tw-border-opacity,1))}.hover\:border-amber-300:hover{--tw-border-opacity:1;border-color:rgb(252 211 77/var(--tw-border-opacity,1))}.hover\:border-slate-200:hover{--tw-border-opacity:1;border-color:rgb(226 232 240/var(--tw-border-opacity,1))}.hover\:border-slate-300:hover{--tw-border-opacity:1;border-color:rgb(203 213 225/var(--tw-border-opacity,1))}.hover\:bg-\[\#0F2C59\]:hover{--tw-bg-opacity:1;background-color:rgb(15 44 89/var(--tw-bg-opacity,1))}.hover\:bg-\[\#1E56A0\]:hover{--tw-bg-opacity:1;background-color:rgb(30 86 160/var(--tw-bg-opacity,1))}.hover\:bg-amber-200:hover{--tw-bg-opacity:1;background-color:rgb(253 230 138/var(--tw-bg-opacity,1))}.hover\:bg-amber-50\/70:hover{background-color:rgba(255,251,235,.7)}.hover\:bg-blue-100:hover{--tw-bg-opacity:1;background-color:rgb(219 234 254/var(--tw-bg-opacity,1))}.hover\:bg-blue-200:hover{--tw-bg-opacity:1;background-color:rgb(191 219 254/var(--tw-bg-opacity,1))}.hover\:bg-blue-50\/30:hover{background-color:rgba(239,246,255,.3)}.hover\:bg-blue-50\/40:hover{background-color:rgba(239,246,255,.4)}.hover\:bg-blue-50\/50:hover{background-color:rgba(239,246,255,.5)}.hover\:bg-emerald-100:hover{--tw-bg-opacity:1;background-color:rgb(209 250 229/var(--tw-bg-opacity,1))}.hover\:bg-emerald-200:hover{--tw-bg-opacity:1;background-color:rgb(167 243 208/var(--tw-bg-opacity,1))}.hover\:bg-emerald-600:hover{--tw-bg-opacity:1;background-color:rgb(5 150 105/var(--tw-bg-opacity,1))}.hover\:bg-red-100:hover{--tw-bg-opacity:1;background-color:rgb(254 226 226/var(--tw-bg-opacity,1))}.hover\:bg-red-600:hover{--tw-bg-opacity:1;background-color:rgb(220 38 38/var(--tw-bg-opacity,1))}.hover\:bg-slate-100:hover{--tw-bg-opacity:1;background-color:rgb(241 245 249/var(--tw-bg-opacity,1))}.hover\:bg-slate-200:hover{--tw-bg-opacity:1;background-color:rgb(226 232 240/var(--tw-bg-opacity,1))}.hover\:bg-slate-50:hover{--tw-bg-opacity:1;background-color:rgb(248 250 252/var(--tw-bg-opacity,1))}.hover\:bg-slate-50\/70:hover{background-color:rgba(248,250,252,.7)}.hover\:bg-slate-50\/90:hover{background-color:rgba(248,250,252,.9)}.hover\:bg-white:hover{--tw-bg-opacity:1;background-color:rgb(255 255 255/var(--tw-bg-opacity,1))}.hover\:bg-white\/20:hover{background-color:hsla(0,0%,100%,.2)}.hover\:bg-white\/25:hover{background-color:hsla(0,0%,100%,.25)}.hover\:text-\[\#EF4444\]:hover{--tw-text-opacity:1;color:rgb(239 68 68/var(--tw-text-opacity,1))}.hover\:text-slate-600:hover{--tw-text-opacity:1;color:rgb(71 85 105/var(--tw-text-opacity,1))}.hover\:text-slate-900:hover{--tw-text-opacity:1;color:rgb(15 23 42/var(--tw-text-opacity,1))}.hover\:underline:hover{text-decoration-line:underline}.hover\:shadow-md:hover{--tw-shadow:0 4px 6px -1px rgba(0,0,0,.1),0 2px 4px -2px rgba(0,0,0,.1);--tw-shadow-colored:0 4px 6px -1px var(--tw-shadow-color),0 2px 4px -2px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.focus\:border-\[\#1E56A0\]:focus{--tw-border-opacity:1;border-color:rgb(30 86 160/var(--tw-border-opacity,1))}.focus\:border-slate-300:focus{--tw-border-opacity:1;border-color:rgb(203 213 225/var(--tw-border-opacity,1))}.focus\:bg-white:focus{--tw-bg-opacity:1;background-color:rgb(255 255 255/var(--tw-bg-opacity,1))}.focus\:outline-none:focus{outline:2px solid transparent;outline-offset:2px}.focus\:ring-2:focus{--tw-ring-offset-shadow:var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);--tw-ring-shadow:var(--tw-ring-inset) 0 0 0 calc(2px + var(--tw-ring-offset-width)) var(--tw-ring-color);box-shadow:var(--tw-ring-offset-shadow),var(--tw-ring-shadow),var(--tw-shadow,0 0 #0000)}.focus\:ring-\[\#1E56A0\]:focus{--tw-ring-opacity:1;--tw-ring-color:rgb(30 86 160/var(--tw-ring-opacity,1))}.disabled\:cursor-default:disabled{cursor:default}.disabled\:cursor-not-allowed:disabled{cursor:not-allowed}.disabled\:bg-slate-200:disabled{--tw-bg-opacity:1;background-color:rgb(226 232 240/var(--tw-bg-opacity,1))}.disabled\:text-slate-400:disabled{--tw-text-opacity:1;color:rgb(148 163 184/var(--tw-text-opacity,1))}.disabled\:opacity-50:disabled{opacity:.5}.disabled\:opacity-60:disabled{opacity:.6}.disabled\:opacity-70:disabled{opacity:.7}.group:hover .group-hover\:scale-110{--tw-scale-x:1.1;--tw-scale-y:1.1;transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}@media (min-width:640px){.sm\:col-span-1{grid-column:span 1/span 1}.sm\:col-span-2{grid-column:span 2/span 2}.sm\:block{display:block}.sm\:inline{display:inline}.sm\:inline-flex{display:inline-flex}.sm\:h-16{height:4rem}.sm\:w-16{width:4rem}.sm\:w-\[38\%\]{width:38%}.sm\:grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.sm\:grid-cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}.sm\:grid-cols-4{grid-template-columns:repeat(4,minmax(0,1fr))}.sm\:flex-row{flex-direction:row}.sm\:flex-nowrap{flex-wrap:nowrap}.sm\:items-center{align-items:center}.sm\:self-center{align-self:center}.sm\:p-4{padding:1rem}.sm\:p-5{padding:1.25rem}.sm\:p-6{padding:1.5rem}.sm\:p-8{padding:2rem}.sm\:px-6{padding-left:1.5rem;padding-right:1.5rem}.sm\:text-3xl{font-size:1.875rem;line-height:2.25rem}.sm\:text-base{font-size:1rem;line-height:1.5rem}.sm\:text-lg{font-size:1.125rem;line-height:1.75rem}.sm\:text-sm{font-size:.875rem;line-height:1.25rem}.sm\:text-xl{font-size:1.25rem;line-height:1.75rem}}@media (min-width:768px){.md\:col-span-2{grid-column:span 2/span 2}.md\:col-span-3{grid-column:span 3/span 3}.md\:col-span-4{grid-column:span 4/span 4}.md\:col-span-5{grid-column:span 5/span 5}.md\:grid-cols-12{grid-template-columns:repeat(12,minmax(0,1fr))}.md\:grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.md\:grid-cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}.md\:grid-cols-4{grid-template-columns:repeat(4,minmax(0,1fr))}}@media (min-width:1024px){.lg\:col-span-2{grid-column:span 2/span 2}.lg\:col-span-3{grid-column:span 3/span 3}.lg\:col-span-4{grid-column:span 4/span 4}.lg\:col-span-5{grid-column:span 5/span 5}.lg\:col-span-7{grid-column:span 7/span 7}.lg\:w-\[46\%\]{width:46%}.lg\:grid-cols-12{grid-template-columns:repeat(12,minmax(0,1fr))}.lg\:grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.lg\:grid-cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}.lg\:grid-cols-4{grid-template-columns:repeat(4,minmax(0,1fr))}.lg\:grid-cols-5{grid-template-columns:repeat(5,minmax(0,1fr))}.lg\:flex-row{flex-direction:row}.lg\:items-center{align-items:center}.lg\:px-8{padding-left:2rem;padding-right:2rem}}</style>
 </head>
 <body class="min-h-screen flex flex-col antialiased selection:bg-[#1E56A0]/20 selection:text-[#0F2C59]">
 
@@ -283,34 +294,180 @@
         </div>
     </div>
 
-    <!-- Modal de Acesso Administrativo (PIN) -->
-    <div id="adminPinModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 backdrop-blur-xs p-4 no-print">
-        <div class="bg-white rounded-2xl max-w-sm w-full p-6 shadow-2xl border border-slate-200">
+    <!-- Entrar (usuário e senha) -->
+    <div id="loginModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 backdrop-blur-xs p-4 no-print">
+        <form id="loginForm" onsubmit="event.preventDefault(); confirmLogin();" class="bg-white rounded-2xl max-w-sm w-full p-6 shadow-2xl border border-slate-200">
             <div class="flex items-center justify-between border-b border-slate-100 pb-3.5 mb-4">
                 <div class="flex items-center gap-3">
                     <div class="w-10 h-10 rounded-xl bg-[#0F2C59] text-white flex items-center justify-center">
-                        <i class="fa-solid fa-shield-halved"></i>
+                        <i class="fa-solid fa-right-to-bracket"></i>
                     </div>
                     <div>
-                        <h3 class="text-base font-extrabold text-[#0F2C59]">Acesso Administrativo</h3>
-                        <p class="text-xs text-slate-500">ASPLAQ • Gestão de Fotos e Snapshots</p>
+                        <h3 class="text-base font-extrabold text-[#0F2C59]">Entrar para editar</h3>
+                        <p class="text-xs text-slate-500">Cada alteração fica registrada com o seu nome</p>
                     </div>
                 </div>
-                <button onclick="closeAdminPinModal()" class="text-slate-400 hover:text-slate-600 p-1 cursor-pointer">
+                <button type="button" onclick="closeLoginModal()" aria-label="Fechar" class="text-slate-400 hover:text-slate-600 p-1 cursor-pointer">
                     <i class="fa-solid fa-xmark text-lg"></i>
                 </button>
             </div>
             <div class="space-y-4">
                 <div>
-                    <label for="adminPinInput" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">PIN Administrativo</label>
-                    <input type="password" id="adminPinInput" onkeydown="if(event.key==='Enter') confirmAdminPin()" placeholder="Digite o PIN..." class="w-full px-3.5 py-2.5 text-sm font-semibold bg-slate-50 border border-slate-300 rounded-xl focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#1E56A0]">
+                    <label for="loginUser" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">Usuário</label>
+                    <input type="text" id="loginUser" name="username" autocomplete="username" autocapitalize="none" spellcheck="false" maxlength="60" placeholder="ex.: maria.silva" class="w-full px-3.5 py-2.5 text-sm font-semibold bg-slate-50 border border-slate-300 rounded-xl focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#1E56A0]">
+                </div>
+                <div>
+                    <label for="loginPass" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">Senha</label>
+                    <div class="relative">
+                        <input type="password" id="loginPass" name="password" autocomplete="current-password" maxlength="72" class="w-full pl-3.5 pr-10 py-2.5 text-sm font-semibold bg-slate-50 border border-slate-300 rounded-xl focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#1E56A0]">
+                        <button type="button" onclick="togglePassVis('loginPass', this)" aria-label="Mostrar senha" class="absolute right-2 top-1/2 -translate-y-1/2 p-1.5 text-slate-400 hover:text-slate-600 cursor-pointer"><i class="fa-regular fa-eye"></i></button>
+                    </div>
+                    <p class="text-[11px] text-slate-500 mt-1.5">Esqueceu a senha? Peça a um administrador do painel para redefinir.</p>
                 </div>
                 <div class="flex justify-end gap-2.5 pt-2">
-                    <button onclick="closeAdminPinModal()" class="px-4 py-2 rounded-xl text-xs font-bold text-slate-700 bg-slate-100 hover:bg-slate-200 cursor-pointer">Cancelar</button>
-                    <button onclick="confirmAdminPin()" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold text-white bg-[#1E56A0] hover:bg-[#0F2C59] shadow-sm cursor-pointer">
+                    <button type="button" onclick="closeLoginModal()" class="px-4 py-2 rounded-xl text-xs font-bold text-slate-700 bg-slate-100 hover:bg-slate-200 cursor-pointer">Cancelar</button>
+                    <button type="submit" id="loginBtn" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold text-white bg-[#1E56A0] hover:bg-[#0F2C59] shadow-sm cursor-pointer disabled:opacity-60">
                         <i class="fa-solid fa-unlock"></i>
-                        <span>Entrar no Admin</span>
+                        <span>Entrar</span>
                     </button>
+                </div>
+            </div>
+        </form>
+    </div>
+
+    <!-- Minha conta: dados e troca de senha -->
+    <div id="contaModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 backdrop-blur-xs p-4 no-print">
+        <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-slate-200">
+            <div class="flex items-center justify-between border-b border-slate-100 pb-3.5 mb-4">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-xl bg-[#0F2C59] text-white flex items-center justify-center"><i class="fa-solid fa-user-gear"></i></div>
+                    <div>
+                        <h3 class="text-base font-extrabold text-[#0F2C59]">Minha conta</h3>
+                        <p class="text-xs text-slate-500">Seus dados de acesso ao painel</p>
+                    </div>
+                </div>
+                <button type="button" id="contaCloseX" onclick="closeContaModal()" aria-label="Fechar" class="text-slate-400 hover:text-slate-600 p-1 cursor-pointer"><i class="fa-solid fa-xmark text-lg"></i></button>
+            </div>
+            <div id="contaAviso" class="hidden mb-4 px-3.5 py-3 rounded-xl bg-amber-50 border border-amber-200 text-xs text-amber-900">
+                <i class="fa-solid fa-key mr-1.5"></i><strong>Defina uma senha pessoal para continuar.</strong> A senha que você recebeu é provisória.
+            </div>
+            <dl class="grid grid-cols-3 gap-2 text-xs mb-5">
+                <div class="col-span-3 sm:col-span-1"><dt class="text-slate-500 font-semibold">Nome</dt><dd id="contaNome" class="font-bold text-slate-800 break-words"></dd></div>
+                <div class="col-span-3 sm:col-span-1"><dt class="text-slate-500 font-semibold">Usuário</dt><dd id="contaLogin" class="font-mono font-bold text-slate-800 break-all"></dd></div>
+                <div class="col-span-3 sm:col-span-1"><dt class="text-slate-500 font-semibold">Perfil</dt><dd id="contaPapel" class="font-bold text-slate-800"></dd></div>
+            </dl>
+            <form id="contaForm" onsubmit="event.preventDefault(); saveContaSenha();" class="space-y-3">
+                <input type="text" id="contaUserHidden" name="username" autocomplete="username" class="hidden" tabindex="-1" aria-hidden="true" readonly>
+                <p class="text-xs font-extrabold text-[#0F2C59] uppercase tracking-wider">Trocar senha</p>
+                <div>
+                    <label for="contaAtual" class="block text-xs font-semibold text-slate-600 mb-1">Senha atual</label>
+                    <input type="password" id="contaAtual" autocomplete="current-password" maxlength="72" class="w-full px-3.5 py-2.5 text-sm bg-slate-50 border border-slate-300 rounded-xl focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#1E56A0]">
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                        <label for="contaNova" class="block text-xs font-semibold text-slate-600 mb-1">Nova senha</label>
+                        <input type="password" id="contaNova" autocomplete="new-password" maxlength="72" class="w-full px-3.5 py-2.5 text-sm bg-slate-50 border border-slate-300 rounded-xl focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#1E56A0]">
+                    </div>
+                    <div>
+                        <label for="contaConf" class="block text-xs font-semibold text-slate-600 mb-1">Repita a nova senha</label>
+                        <input type="password" id="contaConf" autocomplete="new-password" maxlength="72" class="w-full px-3.5 py-2.5 text-sm bg-slate-50 border border-slate-300 rounded-xl focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#1E56A0]">
+                    </div>
+                </div>
+                <p class="text-[11px] text-slate-500">De 10 a 72 caracteres, com letras e números. Ao trocar, as outras sessões abertas com a sua senha são encerradas.</p>
+                <div class="flex justify-end gap-2.5 pt-2">
+                    <button type="button" id="contaFecharBtn" onclick="closeContaModal()" class="px-4 py-2 rounded-xl text-xs font-bold text-slate-700 bg-slate-100 hover:bg-slate-200 cursor-pointer">Fechar</button>
+                    <button type="submit" id="contaSalvarBtn" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold text-white bg-[#1E56A0] hover:bg-[#0F2C59] shadow-sm cursor-pointer disabled:opacity-60">
+                        <i class="fa-solid fa-floppy-disk"></i><span>Salvar nova senha</span>
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Usuários do painel (administradores) -->
+    <div id="usuariosModal" class="fixed inset-0 z-[45] hidden items-start sm:items-center justify-center bg-slate-900/60 backdrop-blur-xs p-4 no-print overflow-y-auto">
+        <div class="bg-white rounded-2xl max-w-4xl w-full p-6 shadow-2xl border border-slate-200 my-4">
+            <div class="flex items-center justify-between border-b border-slate-100 pb-3.5 mb-4">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-xl bg-violet-100 text-violet-700 flex items-center justify-center"><i class="fa-solid fa-users-gear"></i></div>
+                    <div>
+                        <h3 class="text-base font-extrabold text-[#0F2C59]">Usuários do painel</h3>
+                        <p class="text-xs text-slate-500">Editores alteram o planejamento. Administradores também cadastram pessoas e veem o histórico.</p>
+                    </div>
+                </div>
+                <button type="button" onclick="closeUsuariosModal()" aria-label="Fechar" class="text-slate-400 hover:text-slate-600 p-1 cursor-pointer"><i class="fa-solid fa-xmark text-lg"></i></button>
+            </div>
+            <div class="space-y-5">
+                <form id="usrForm" onsubmit="event.preventDefault(); usrCriar();" class="rounded-xl border border-slate-200 bg-slate-50/70 p-4 space-y-3">
+                    <p class="text-xs font-extrabold text-[#0F2C59] uppercase tracking-wider"><i class="fa-solid fa-user-plus mr-1.5"></i>Novo usuário</p>
+                    <div class="grid grid-cols-1 md:grid-cols-12 gap-3">
+                        <div class="md:col-span-4">
+                            <label for="usrNome" class="block text-xs font-semibold text-slate-600 mb-1">Nome</label>
+                            <input id="usrNome" type="text" maxlength="120" autocomplete="off" oninput="usrSugerirLogin()" placeholder="ex.: Maria da Silva" class="w-full px-3 py-2 text-sm bg-white border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#1E56A0]">
+                        </div>
+                        <div class="md:col-span-3">
+                            <label for="usrLogin" class="block text-xs font-semibold text-slate-600 mb-1">Usuário (login)</label>
+                            <input id="usrLogin" type="text" maxlength="40" autocomplete="off" autocapitalize="none" spellcheck="false" oninput="this.dataset.touched = this.value ? '1' : ''" placeholder="maria.silva" class="w-full px-3 py-2 text-sm font-mono bg-white border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#1E56A0]">
+                        </div>
+                        <div class="md:col-span-2">
+                            <label for="usrPapel" class="block text-xs font-semibold text-slate-600 mb-1">Perfil</label>
+                            <select id="usrPapel" class="w-full px-3 py-2 text-sm bg-white border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#1E56A0] cursor-pointer">
+                                <option value="editor">Editor</option>
+                                <option value="admin">Administrador</option>
+                            </select>
+                        </div>
+                        <div class="md:col-span-3">
+                            <label for="usrSenha" class="block text-xs font-semibold text-slate-600 mb-1">Senha provisória</label>
+                            <div class="flex gap-1.5">
+                                <input id="usrSenha" type="text" maxlength="72" autocomplete="off" spellcheck="false" class="flex-1 min-w-0 px-3 py-2 text-sm font-mono bg-white border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#1E56A0]">
+                                <button type="button" onclick="byId('usrSenha').value = gerarSenha()" title="Gerar outra senha" aria-label="Gerar outra senha" class="px-2.5 rounded-xl border border-slate-300 bg-white text-slate-600 hover:bg-slate-100 cursor-pointer"><i class="fa-solid fa-rotate"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="flex flex-wrap items-center justify-between gap-3">
+                        <p class="text-[11px] text-slate-500">No primeiro acesso, o painel pede que a pessoa troque a senha provisória por uma pessoal.</p>
+                        <button type="submit" id="usrCriarBtn" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold text-white bg-[#1E56A0] hover:bg-[#0F2C59] shadow-sm cursor-pointer disabled:opacity-60">
+                            <i class="fa-solid fa-user-plus"></i><span>Cadastrar</span>
+                        </button>
+                    </div>
+                </form>
+                <div id="usrResultado" class="hidden rounded-xl border border-emerald-200 bg-emerald-50 p-4"></div>
+                <div>
+                    <p class="text-xs font-extrabold text-[#0F2C59] uppercase tracking-wider mb-2">Pessoas com acesso</p>
+                    <div id="usrList" class="border border-slate-200 rounded-xl divide-y divide-slate-100"></div>
+                </div>
+                <div class="flex justify-end pt-1">
+                    <button type="button" onclick="closeUsuariosModal()" class="px-4 py-2 rounded-xl text-xs font-bold text-slate-700 bg-slate-100 hover:bg-slate-200 cursor-pointer">Fechar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Histórico de alterações (administradores) -->
+    <div id="historicoModal" class="fixed inset-0 z-[45] hidden items-start sm:items-center justify-center bg-slate-900/60 backdrop-blur-xs p-4 no-print overflow-y-auto">
+        <div class="bg-white rounded-2xl max-w-4xl w-full p-6 shadow-2xl border border-slate-200 my-4">
+            <div class="flex items-center justify-between border-b border-slate-100 pb-3.5 mb-4">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-xl bg-blue-100 text-[#1E56A0] flex items-center justify-center"><i class="fa-solid fa-clock-rotate-left"></i></div>
+                    <div>
+                        <h3 class="text-base font-extrabold text-[#0F2C59]">Histórico de alterações</h3>
+                        <p class="text-xs text-slate-500">Quem alterou o quê, e quando. O registro é feito pelo servidor e não pode ser apagado pelo painel.</p>
+                    </div>
+                </div>
+                <button type="button" onclick="closeCrudModal('historicoModal')" aria-label="Fechar" class="text-slate-400 hover:text-slate-600 p-1 cursor-pointer"><i class="fa-solid fa-xmark text-lg"></i></button>
+            </div>
+            <div class="space-y-4">
+                <form onsubmit="event.preventDefault(); carregarHistorico(true);" class="flex flex-wrap items-center gap-2.5">
+                    <select id="histUsuario" onchange="carregarHistorico(true)" aria-label="Filtrar por pessoa" class="px-3 py-2 text-sm bg-slate-50 border border-slate-300 rounded-xl focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#1E56A0] cursor-pointer">
+                        <option value="">Todas as pessoas</option>
+                    </select>
+                    <input id="histBusca" type="search" maxlength="80" placeholder="Buscar: IE, gestor, status, texto..." class="flex-1 min-w-[200px] px-3 py-2 text-sm bg-slate-50 border border-slate-300 rounded-xl focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#1E56A0]">
+                    <button type="submit" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-bold text-white bg-[#1E56A0] hover:bg-[#0F2C59] cursor-pointer"><i class="fa-solid fa-magnifying-glass"></i><span>Buscar</span></button>
+                </form>
+                <div id="histList" class="max-h-[60vh] overflow-y-auto pr-1"></div>
+                <div class="flex justify-between items-center gap-2.5 pt-1">
+                    <button type="button" id="histMais" onclick="carregarHistorico(false)" class="hidden px-4 py-2 rounded-xl text-xs font-bold text-[#0F2C59] bg-blue-50 hover:bg-blue-100 border border-blue-200 cursor-pointer">Carregar mais</button>
+                    <button type="button" onclick="closeCrudModal('historicoModal')" class="ml-auto px-4 py-2 rounded-xl text-xs font-bold text-slate-700 bg-slate-100 hover:bg-slate-200 cursor-pointer">Fechar</button>
                 </div>
             </div>
         </div>
@@ -749,10 +906,13 @@
             </div>
 
             <div class="app-actions">
-                <button id="toggleAdminModeBtn" onclick="toggleAdminMode()" class="btn btn--ghost">
-                    <i id="toggleAdminIcon" class="fa-solid fa-lock"></i>
-                    <span id="toggleAdminLabel">Modo Admin</span>
-                </button>
+                <div id="userMenuWrap" class="user-menu-wrap">
+                    <button id="toggleAdminModeBtn" onclick="toggleAdminMode()" class="btn btn--ghost" aria-haspopup="menu" aria-expanded="false">
+                        <i id="toggleAdminIcon" class="fa-solid fa-right-to-bracket"></i>
+                        <span id="toggleAdminLabel" class="user-menu-label">Entrar</span>
+                        <i id="toggleAdminCaret" class="fa-solid fa-chevron-down user-menu-caret hidden"></i>
+                    </button>
+                </div>
                 <button onclick="openPdfModal()" class="btn btn--primary">
                     <i class="fa-regular fa-file-lines"></i>
                     <span>Gerar PDF (Slides)</span>
@@ -763,10 +923,10 @@
         <!-- Indicadores do cabeçalho (todo o PPA, sem filtros) -->
         <div id="headerStats" class="app-header__stats" aria-live="polite"></div>
 
-        <!-- Ferramentas do administrador (aparecem só no Modo Admin) -->
+        <!-- Ferramentas de edição (aparecem só para quem está logado) -->
         <div id="adminStrip" class="hidden">
             <div class="admin-strip">
-                <span class="admin-strip__label"><i class="fa-solid fa-screwdriver-wrench"></i>Ferramentas do administrador</span>
+                <span class="admin-strip__label"><i class="fa-solid fa-screwdriver-wrench"></i>Ferramentas de edição</span>
                 <div id="adminCrudToolbar" class="admin-strip__group" style="flex-wrap:wrap">
                     <button onclick="openIeModal(null)" title="Cadastrar uma nova iniciativa no Supabase" class="btn btn--sm btn--primary"><i class="fa-solid fa-plus"></i><span>Nova Iniciativa (IE)</span></button>
                     <button onclick="openNewGestorModal()" title="Cadastrar um novo gestor no diretório (Supabase)" class="btn btn--sm btn--primary"><i class="fa-solid fa-user-plus"></i><span>Novo Gestor</span></button>
@@ -782,6 +942,16 @@
             </div>
         </div>
     </header>
+
+    <!-- Menu da pessoa logada -->
+    <div id="userMenu" class="user-menu hidden no-print" role="menu" aria-label="Minha conta">
+        <div class="user-menu__head"><strong id="userMenuNome"></strong><span id="userMenuInfo"></span></div>
+        <button type="button" role="menuitem" onclick="openContaModal()"><i class="fa-solid fa-user-gear"></i>Minha conta</button>
+        <button type="button" role="menuitem" data-admin-only onclick="openUsuariosModal()"><i class="fa-solid fa-users-gear"></i>Usuários</button>
+        <button type="button" role="menuitem" data-admin-only onclick="openHistoricoModal()"><i class="fa-solid fa-clock-rotate-left"></i>Histórico de alterações</button>
+        <hr>
+        <button type="button" role="menuitem" onclick="logout()"><i class="fa-solid fa-right-from-bracket"></i>Sair</button>
+    </div>
 
     <!-- BARRA DE NAVEGAÇÃO BRANCA LOGO ABAIXO DO CABEÇALHO -->
     <div class="bg-white border-b border-[#e2e8f0] sticky top-0 z-30 shadow-2xs no-print">
@@ -1555,7 +1725,7 @@
                             <h2 class="text-base font-extrabold text-[#0F2C59]">Análise de Modo e Efeitos de Falha (FMEA) e Número de Prioridade de Risco (NPR)</h2>
                         </div>
                         <p class="text-xs text-slate-600 leading-relaxed max-w-4xl">
-                            Cálculo algorítmico baseado nos atributos reais do PPA 2025/2027: <strong>NPR = Severidade (S) × Ocorrência (O) × Detecção (D)</strong> (escala de 1 a 10 por critério; faixa de 1 a 1.000). No <strong>Modo Administrativo</strong>, é possível calibrar manualmente os pesos S, O e D de cada iniciativa.
+                            Cálculo algorítmico baseado nos atributos reais do PPA 2025/2027: <strong>NPR = Severidade (S) × Ocorrência (O) × Detecção (D)</strong> (escala de 1 a 10 por critério; faixa de 1 a 1.000). Com o <strong>login de edição</strong>, é possível calibrar manualmente os pesos S, O e D de cada iniciativa.
                         </p>
                     </div>
                     <div class="flex flex-wrap items-center gap-2 shrink-0">
@@ -1880,11 +2050,13 @@
         const SUPABASE_URL = 'https://kanjkhdtisequhcxmjhl.supabase.co';
         const SUPABASE_KEY = 'sb_publishable_rVQj8T-e3pXds4XvDGALrQ_jsIA2CiO';
         const SUPABASE_TIMEOUT_MS = 15000;
-        const STORAGE_KEY_ADMIN_SESSION = 'coren_ppa_admin_unlocked';
-        // O PIN NÃO fica mais no código: quem confere é o servidor (Supabase).
-        // Guardado só nesta aba do navegador enquanto o modo admin estiver aberto.
-        const STORAGE_KEY_ADMIN_PIN = 'coren_ppa_admin_pin';
-        let adminPin = '';
+        const STORAGE_KEY_ADMIN_SESSION = 'coren_ppa_admin_unlocked'; // formato antigo (PIN), só para limpar
+        // Login individual: o servidor (Supabase) confere usuário e senha e devolve uma
+        // sessão, guardada só nesta aba do navegador enquanto a pessoa estiver logada.
+        const STORAGE_KEY_SESSION = 'coren_ppa_sessao';
+        const STORAGE_KEY_PERFIL = 'coren_ppa_perfil';
+        let sessionToken = '';
+        let currentUser = null; // { login, nome, papel: 'admin' | 'editor', trocar_senha }
 
         let gestorPhotos = {};
         let ppaGestores = []; // diretório de gestores (tabela ppa_gestores): [{ nome, area }]
@@ -1964,15 +2136,16 @@
             return Promise.race([promise, timeout]).finally(() => clearTimeout(timer));
         }
 
-        // Chama uma função RPC administrativa (sempre enviando o PIN); lança erro em caso de falha
+        // Chama uma função RPC de edição (sempre enviando a sessão no parâmetro p_pin); lança erro em caso de falha
         async function sbRpc(fnName, args) {
             if (!sb) throw new Error('Supabase indisponível');
             syncPending++;
             setSyncStatus('syncing');
             try {
-                const { data, error } = await withTimeout(sb.rpc(fnName, { p_pin: adminPin, ...args }), SUPABASE_TIMEOUT_MS);
+                const { data, error } = await withTimeout(sb.rpc(fnName, { p_pin: sessionToken, ...args }), SUPABASE_TIMEOUT_MS);
                 if (error) {
                     if (isPinRejection(error)) lockAdminAfterRejectedPin();
+                    else if (/defina a sua nova senha/i.test(String(error.message || ''))) openContaModal(true);
                     throw new Error(error.message || 'Erro no Supabase');
                 }
                 lastSyncFailed = false;
@@ -1987,33 +2160,14 @@
         }
 
         function isPinRejection(error) {
-            if (error && error.code === 'PGRST202') return false; // função inexistente: a mensagem cita "p_pin"
-            const msg = String((error && (error.message || error.details || error.hint)) || '').toLowerCase();
-            return msg.includes('pin') || error.code === '42501' || error.code === '28000';
+            if (!error || error.code === 'PGRST202') return false; // função inexistente
+            const msg = String(error.message || error.details || error.hint || '').toLowerCase();
+            return error.code === '28000' || error.code === '42501' || msg.includes('sessão expirada') || msg.includes('pin inválido');
         }
 
         function lockAdminAfterRejectedPin() {
             if (!isAdminMode) return;
-            isAdminMode = false;
-            adminPin = '';
-            sessionStorage.removeItem(STORAGE_KEY_ADMIN_SESSION);
-            sessionStorage.removeItem(STORAGE_KEY_ADMIN_PIN);
-            closeAllCrudModals();
-            applyAdminUIState();
-            refreshActiveView();
-            showToast('O servidor recusou o PIN. Modo admin encerrado: entre novamente.', 'error');
-        }
-
-        /* Pergunta ao servidor se o PIN é válido.
-         * Retorna true/false, ou null se a função admin_check_pin ainda não existir no banco. */
-        async function checkPinOnServer(pin) {
-            const { data, error } = await withTimeout(sb.rpc('admin_check_pin', { p_pin: pin }), SUPABASE_TIMEOUT_MS);
-            if (!error) return data === true;
-            const msg = String(error.message || '').toLowerCase();
-            if (error.code === 'PGRST202' || msg.includes('could not find the function')) return null;
-            if (msg.includes('tentativas')) throw new Error(error.message);
-            if (isPinRejection(error)) return false;
-            throw new Error(error.message || 'Erro no Supabase');
+            endSession('Sua sessão expirou ou foi encerrada. Entre novamente para editar.', 'error');
         }
 
         function mapInitiativeRow(r) {
@@ -2097,6 +2251,7 @@
             });
 
             await hydrateFromSupabase();
+            verifyStoredSession();
 
             updateSavedPhotosCounter();
             populateTab1Filters();
@@ -2109,100 +2264,249 @@
          * MODO ADMINISTRATIVO VS. MODO VISUALIZAÇÃO
          * ============================================================================ */
         function initAdminState() {
+            // Formato antigo (PIN): não serve mais, apaga desta aba
+            sessionStorage.removeItem('coren_ppa_admin_pin');
+            sessionStorage.removeItem(STORAGE_KEY_ADMIN_SESSION);
             if (FORCE_PUBLIC_LOCK) {
                 isAdminMode = false;
-                const toggleBtn = document.getElementById('toggleAdminModeBtn');
-                if (toggleBtn) toggleBtn.classList.add('hidden');
+                const wrap = document.getElementById('userMenuWrap');
+                if (wrap) wrap.classList.add('hidden');
             } else {
-                adminPin = sessionStorage.getItem(STORAGE_KEY_ADMIN_PIN) || '';
-                isAdminMode = sessionStorage.getItem(STORAGE_KEY_ADMIN_SESSION) === 'true' && adminPin !== '';
+                sessionToken = sessionStorage.getItem(STORAGE_KEY_SESSION) || '';
+                let perfil = null;
+                try { perfil = JSON.parse(sessionStorage.getItem(STORAGE_KEY_PERFIL) || 'null'); } catch (e) { perfil = null; }
+                if (sessionToken && perfil && typeof perfil === 'object') {
+                    currentUser = normPerfil(perfil);
+                    isAdminMode = true;
+                } else {
+                    sessionToken = '';
+                    currentUser = null;
+                    isAdminMode = false;
+                }
             }
             applyAdminUIState();
         }
 
+        function normPerfil(p) {
+            return {
+                login: String((p && p.login) || ''),
+                nome: String((p && p.nome) || (p && p.login) || ''),
+                papel: p && p.papel === 'admin' ? 'admin' : 'editor',
+                trocar_senha: !!(p && p.trocar_senha)
+            };
+        }
+        function setCurrentUser(perfil) {
+            currentUser = normPerfil(perfil);
+            sessionStorage.setItem(STORAGE_KEY_PERFIL, JSON.stringify(currentUser));
+            applyAdminUIState();
+        }
+        function isAdminUser() { return isAdminMode && !!currentUser && currentUser.papel === 'admin'; }
+
+        // Ao abrir a página, confere no servidor a sessão guardada nesta aba
+        async function verifyStoredSession() {
+            if (!isAdminMode || !sb || !dataFromSupabase) return;
+            try {
+                const { data, error } = await withTimeout(sb.rpc('ppa_sessao', { p_token: sessionToken }), SUPABASE_TIMEOUT_MS);
+                if (error) return; // a próxima alteração confere de novo
+                if (!data) { endSession('Sua sessão expirou. Entre novamente para editar.'); return; }
+                setCurrentUser(data);
+                if (currentUser.trocar_senha) openContaModal(true);
+            } catch (e) { /* sem rede agora: segue */ }
+        }
+
+        function endSession(msg, type = 'info') {
+            const tok = sessionToken;
+            isAdminMode = false;
+            sessionToken = '';
+            currentUser = null;
+            contaForced = false;
+            sessionStorage.removeItem(STORAGE_KEY_SESSION);
+            sessionStorage.removeItem(STORAGE_KEY_PERFIL);
+            if (tok && sb) { try { sb.rpc('ppa_logout', { p_token: tok }).then(() => {}, () => {}); } catch (e) { /* melhor esforço */ } }
+            closeUserMenu();
+            closeAllCrudModals();
+            applyAdminUIState();
+            refreshActiveView();
+            if (msg) showToast(msg, type);
+        }
+        function logout() { endSession('Você saiu. Modo visualização ativado.'); }
+
         function toggleAdminMode() {
             if (FORCE_PUBLIC_LOCK) return;
-            if (isAdminMode) {
-                isAdminMode = false;
-                adminPin = '';
-                sessionStorage.removeItem(STORAGE_KEY_ADMIN_SESSION);
-                sessionStorage.removeItem(STORAGE_KEY_ADMIN_PIN);
-                closeAllCrudModals();
-                applyAdminUIState();
-                refreshActiveView();
-                showToast('Modo Visualização ativado (edição bloqueada).', 'info');
-            } else {
-                document.getElementById('adminPinInput').value = '';
-                const modal = document.getElementById('adminPinModal');
-                modal.classList.remove('hidden');
-                modal.classList.add('flex');
-                setTimeout(() => document.getElementById('adminPinInput').focus(), 80);
-            }
+            if (isAdminMode) { toggleUserMenu(); return; }
+            openLoginModal();
         }
 
-        function closeAdminPinModal() {
-            const modal = document.getElementById('adminPinModal');
+        function openLoginModal() {
+            document.getElementById('loginUser').value = '';
+            document.getElementById('loginPass').value = '';
+            const modal = document.getElementById('loginModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            setTimeout(() => document.getElementById('loginUser').focus(), 80);
+        }
+        function closeLoginModal() {
+            const modal = document.getElementById('loginModal');
             modal.classList.add('hidden');
             modal.classList.remove('flex');
+            document.getElementById('loginPass').value = '';
+        }
+        function togglePassVis(id, btn) {
+            const inp = document.getElementById(id);
+            if (!inp) return;
+            const show = inp.type === 'password';
+            inp.type = show ? 'text' : 'password';
+            btn.setAttribute('aria-label', show ? 'Esconder senha' : 'Mostrar senha');
+            btn.innerHTML = `<i class="fa-regular ${show ? 'fa-eye-slash' : 'fa-eye'}"></i>`;
         }
 
-        /* Encerra o modo admin após 30 minutos sem uso */
+        /* Menu do usuário (fica fora do cabeçalho para não ser cortado) */
+        function toggleUserMenu(force) {
+            const menu = document.getElementById('userMenu');
+            const btn = document.getElementById('toggleAdminModeBtn');
+            if (!menu || !btn) return;
+            const open = typeof force === 'boolean' ? force : menu.classList.contains('hidden');
+            if (open && !isAdminMode) return;
+            menu.classList.toggle('hidden', !open);
+            if (open) {
+                const r = btn.getBoundingClientRect();
+                const w = menu.offsetWidth;
+                const left = Math.max(8, Math.min(r.right - w, window.innerWidth - w - 8));
+                menu.style.top = `${Math.round(r.bottom + 8)}px`;
+                menu.style.left = `${Math.round(left)}px`;
+            }
+            btn.setAttribute('aria-expanded', String(open));
+            if (open) { const first = menu.querySelector('button:not(.hidden)'); if (first) first.focus(); }
+        }
+        function closeUserMenu() {
+            const menu = document.getElementById('userMenu');
+            if (menu && !menu.classList.contains('hidden')) toggleUserMenu(false);
+        }
+        document.addEventListener('click', e => {
+            const menu = document.getElementById('userMenu');
+            const btn = document.getElementById('toggleAdminModeBtn');
+            if (menu && !menu.contains(e.target) && btn && !btn.contains(e.target)) closeUserMenu();
+        });
+        document.addEventListener('keydown', e => { if (e.key === 'Escape') closeUserMenu(); });
+        window.addEventListener('resize', closeUserMenu);
+        window.addEventListener('scroll', closeUserMenu, { passive: true });
+
+        /* Encerra a sessão após 30 minutos sem uso */
         const ADMIN_IDLE_MS = 30 * 60 * 1000;
         let adminIdleTimer = null;
         function resetAdminIdleTimer() {
             clearTimeout(adminIdleTimer);
             if (!isAdminMode) return;
             adminIdleTimer = setTimeout(() => {
-                if (!isAdminMode) return;
-                isAdminMode = false;
-                adminPin = '';
-                sessionStorage.removeItem(STORAGE_KEY_ADMIN_SESSION);
-                sessionStorage.removeItem(STORAGE_KEY_ADMIN_PIN);
-                closeAllCrudModals();
-                applyAdminUIState();
-                refreshActiveView();
-                showToast('Modo admin encerrado após 30 minutos sem uso.', 'info');
+                if (isAdminMode) endSession('Sessão encerrada após 30 minutos sem uso.');
             }, ADMIN_IDLE_MS);
         }
         ['click', 'keydown', 'pointermove', 'scroll'].forEach(ev =>
             document.addEventListener(ev, () => { if (isAdminMode) resetAdminIdleTimer(); }, { passive: true }));
 
-        let pinCheckBusy = false;
-        async function confirmAdminPin() {
-            if (pinCheckBusy) return;
-            const input = document.getElementById('adminPinInput');
-            const typed = input.value.trim();
-            if (!typed) { showToast('Digite o PIN.', 'error'); return; }
+        let loginBusy = false;
+        async function confirmLogin() {
+            if (loginBusy) return;
+            const userEl = document.getElementById('loginUser');
+            const passEl = document.getElementById('loginPass');
+            const login = userEl.value.trim().toLowerCase();
+            const senha = passEl.value;
+            if (!login || !senha) { showToast('Informe usuário e senha.', 'error'); return; }
             if (!sb || !dataFromSupabase) {
-                showToast('Sem conexão com o Supabase: o modo admin precisa do servidor para conferir o PIN.', 'error');
+                showToast('Sem conexão com o Supabase: o login precisa do servidor.', 'error');
                 return;
             }
-            pinCheckBusy = true;
-            let valid;
+            loginBusy = true;
+            const btn = document.getElementById('loginBtn');
+            btn.disabled = true;
             try {
-                valid = await checkPinOnServer(typed);
+                const { data, error } = await withTimeout(sb.rpc('ppa_login', { p_login: login, p_senha: senha }), SUPABASE_TIMEOUT_MS);
+                if (error) {
+                    if (error.code === 'PGRST202') throw new Error('o login ainda não foi instalado no Supabase (falta rodar supabase/usuarios.sql)');
+                    throw new Error(error.message || 'erro no Supabase');
+                }
+                if (!data || data.ok !== true || !/^[0-9a-f]{64}$/.test(String(data.token || ''))) {
+                    showToast((data && data.erro) || 'Usuário ou senha incorretos.', 'error');
+                    passEl.select();
+                    return;
+                }
+                sessionToken = String(data.token);
+                sessionStorage.setItem(STORAGE_KEY_SESSION, sessionToken);
+                isAdminMode = true;
+                passEl.value = '';
+                closeLoginModal();
+                setCurrentUser(data.perfil || { login });
+                refreshActiveView();
+                if (currentUser.trocar_senha) {
+                    openContaModal(true);
+                    showToast(`Olá, ${currentUser.nome}! Defina a sua senha pessoal para começar.`, 'info');
+                } else {
+                    showToast(`Olá, ${currentUser.nome}! Edição liberada.`, 'success');
+                }
             } catch (e) {
-                showToast(`Não foi possível conferir o PIN: ${e.message}`, 'error');
-                return;
+                showToast(`Não foi possível entrar: ${e.message}`, 'error');
             } finally {
-                pinCheckBusy = false;
+                loginBusy = false;
+                btn.disabled = false;
             }
-            if (valid === false) {
-                showToast('PIN incorreto. Tente novamente.', 'error');
-                input.select();
-                return;
+        }
+
+        /* Minha conta */
+        let contaForced = false;
+        function senhaForte(s) { s = String(s || ''); return s.length >= 10 && s.length <= 72 && /[A-Za-z]/.test(s) && /\d/.test(s); }
+        function papelLabel(p) { return p === 'admin' ? 'Administrador' : 'Editor'; }
+        function openContaModal(forced = false) {
+            if (!isAdminMode || !currentUser) return;
+            closeUserMenu();
+            contaForced = !!forced || currentUser.trocar_senha;
+            document.getElementById('contaNome').textContent = currentUser.nome;
+            document.getElementById('contaLogin').textContent = currentUser.login;
+            document.getElementById('contaPapel').textContent = papelLabel(currentUser.papel);
+            document.getElementById('contaUserHidden').value = currentUser.login;
+            ['contaAtual', 'contaNova', 'contaConf'].forEach(id => { document.getElementById(id).value = ''; });
+            document.getElementById('contaAviso').classList.toggle('hidden', !contaForced);
+            document.getElementById('contaCloseX').classList.toggle('hidden', contaForced);
+            document.getElementById('contaFecharBtn').textContent = contaForced ? 'Sair' : 'Fechar';
+            openCrudModal('contaModal');
+            setTimeout(() => document.getElementById('contaAtual').focus(), 80);
+        }
+        function closeContaModal() {
+            if (contaForced) { logout(); return; }
+            ['contaAtual', 'contaNova', 'contaConf'].forEach(id => { document.getElementById(id).value = ''; });
+            closeCrudModal('contaModal');
+        }
+        let contaBusy = false;
+        async function saveContaSenha() {
+            if (contaBusy || !isAdminMode) return;
+            const atual = document.getElementById('contaAtual').value;
+            const nova = document.getElementById('contaNova').value;
+            const conf = document.getElementById('contaConf').value;
+            if (!atual || !nova) { showToast('Preencha a senha atual e a nova senha.', 'error'); return; }
+            if (nova !== conf) { showToast('A repetição não confere com a nova senha.', 'error'); return; }
+            if (!senhaForte(nova)) { showToast('A nova senha precisa de 10 a 72 caracteres, com letras e números.', 'error'); return; }
+            if (nova === atual) { showToast('A nova senha precisa ser diferente da atual.', 'error'); return; }
+            contaBusy = true;
+            const btn = document.getElementById('contaSalvarBtn');
+            btn.disabled = true;
+            try {
+                const { data, error } = await withTimeout(
+                    sb.rpc('ppa_trocar_senha', { p_token: sessionToken, p_senha_atual: atual, p_senha_nova: nova }), SUPABASE_TIMEOUT_MS);
+                if (error) {
+                    if (isPinRejection(error)) { lockAdminAfterRejectedPin(); return; }
+                    throw new Error(error.message || 'erro no Supabase');
+                }
+                if (!data || data.ok !== true) { showToast((data && data.erro) || 'Não foi possível trocar a senha.', 'error'); return; }
+                contaForced = false;
+                ['contaAtual', 'contaNova', 'contaConf'].forEach(id => { document.getElementById(id).value = ''; });
+                closeCrudModal('contaModal');
+                setCurrentUser(data.perfil || currentUser);
+                showToast('Senha alterada. Outras sessões abertas com a senha antiga foram encerradas.', 'success');
+            } catch (e) {
+                showToast(`Não foi possível trocar a senha: ${e.message}`, 'error');
+            } finally {
+                contaBusy = false;
+                btn.disabled = false;
             }
-            adminPin = typed;
-            input.value = '';
-            isAdminMode = true;
-            sessionStorage.setItem(STORAGE_KEY_ADMIN_SESSION, 'true');
-            sessionStorage.setItem(STORAGE_KEY_ADMIN_PIN, typed);
-            closeAdminPinModal();
-            applyAdminUIState();
-            refreshActiveView();
-            showToast(valid === null
-                ? 'Modo admin aberto. O PIN será conferido pelo servidor na primeira alteração.'
-                : 'Modo Administrativo desbloqueado!', 'success');
         }
 
         function applyAdminUIState() {
@@ -2218,14 +2522,24 @@
             const clearSnapBtn = document.getElementById('clearSnapshotsBtn');
             const resetFmeaBtn = document.getElementById('resetFmeaOverridesBtn');
 
+            const caret = document.getElementById('toggleAdminCaret');
+            const toggleBtn = document.getElementById('toggleAdminModeBtn');
+            const menuNome = document.getElementById('userMenuNome');
+            const menuInfo = document.getElementById('userMenuInfo');
+            document.querySelectorAll('#userMenu [data-admin-only]').forEach(b => b.classList.toggle('hidden', !isAdminUser()));
+
             if (isAdminMode) {
                 badge.dataset.mode = 'admin';
-                badge.textContent = 'Modo administrativo';
+                badge.textContent = currentUser ? `${papelLabel(currentUser.papel)} · edição liberada` : 'Edição liberada';
+                if (menuNome) menuNome.textContent = currentUser ? currentUser.nome : '';
+                if (menuInfo) menuInfo.textContent = currentUser ? `${currentUser.login} · ${papelLabel(currentUser.papel)}` : '';
+                if (caret) caret.classList.remove('hidden');
+                if (toggleBtn) { toggleBtn.title = 'Minha conta, usuários e sair'; toggleBtn.setAttribute('aria-haspopup', 'menu'); }
 
                 if (adminStrip) adminStrip.classList.remove('hidden');
 
-                toggleIcon.className = 'fa-solid fa-lock-open';
-                toggleLabel.textContent = 'Sair do Admin';
+                toggleIcon.className = 'fa-solid fa-circle-user';
+                toggleLabel.textContent = currentUser ? currentUser.nome : 'Minha conta';
 
                 if (subtitleHint) subtitleHint.textContent = 'Clique no card para detalhar ou no ícone de câmera sobre a foto para upload imediato';
                 if (snapToolbar) snapToolbar.classList.remove('hidden');
@@ -2234,11 +2548,13 @@
             } else {
                 badge.dataset.mode = 'view';
                 badge.textContent = 'Modo visualização';
+                if (caret) caret.classList.add('hidden');
+                if (toggleBtn) { toggleBtn.title = 'Entrar com usuário e senha para editar'; toggleBtn.removeAttribute('aria-haspopup'); toggleBtn.setAttribute('aria-expanded', 'false'); }
 
                 if (adminStrip) adminStrip.classList.add('hidden');
 
-                toggleIcon.className = 'fa-solid fa-lock';
-                toggleLabel.textContent = 'Modo Admin';
+                toggleIcon.className = 'fa-solid fa-right-to-bracket';
+                toggleLabel.textContent = 'Entrar';
 
                 if (subtitleHint) subtitleHint.textContent = 'Clique no card para detalhar todas as iniciativas estratégicas sob responsabilidade do gestor';
                 if (snapToolbar) snapToolbar.classList.add('hidden');
@@ -3035,7 +3351,7 @@
         function triggerPhotoUpload(event, gestorName) {
             if (event) event.stopPropagation();
             if (!isAdminMode) {
-                showToast('Ative o Modo Admin para alterar fotos.', 'info');
+                showToast('Entre com seu usuário para alterar fotos.', 'info');
                 return;
             }
             activePhotoGestor = gestorName;
@@ -3491,7 +3807,7 @@
                     <i class="fa-solid fa-triangle-exclamation text-[#F59E0B] mt-0.5"></i>
                     <div class="space-y-2 min-w-0">
                         <h2 class="text-sm font-extrabold text-[#0F2C59]">Pendências de dados (${issues.reduce((n, i) => n + i.detail.length, 0)})</h2>
-                        <p class="text-xs text-slate-600">Itens de cadastro para revisar. Só o modo admin vê este quadro.</p>
+                        <p class="text-xs text-slate-600">Itens de cadastro para revisar. Só quem está logado vê este quadro.</p>
                         ${issues.map(i => `
                             <details class="text-xs text-slate-700">
                                 <summary class="cursor-pointer font-bold">${escapeHTML(i.title)} (${i.detail.length})</summary>
@@ -5646,14 +5962,21 @@
         function openCrudModal(id) { const m = byId(id); if (m) { m.classList.remove('hidden'); m.classList.add('flex'); } }
         function closeCrudModal(id) { const m = byId(id); if (m) { m.classList.add('hidden'); m.classList.remove('flex'); } }
         function closeAllCrudModals() {
-            ['ieEditModal', 'assignModal', 'gestorDelModal', 'newGestorModal', 'alertasModal'].forEach(closeCrudModal);
+            ['ieEditModal', 'assignModal', 'gestorDelModal', 'newGestorModal', 'alertasModal', 'contaModal', 'usuariosModal', 'historicoModal'].forEach(closeCrudModal);
+            const lm = document.getElementById('loginModal');
+            if (lm) { lm.classList.add('hidden'); lm.classList.remove('flex'); }
+            // Ao sair: senhas provisórias, lista de usuários e histórico não ficam na tela nem na memória
+            if (typeof usrLimparCredenciais === 'function') usrLimparCredenciais();
+            if (typeof usrState !== 'undefined') { usrState = null; const ul = byId('usrList'); if (ul) ul.innerHTML = ''; }
+            if (typeof histState !== 'undefined') { histState = { rows: [], fim: true, carregando: false }; const hl = byId('histList'); if (hl) hl.innerHTML = ''; }
+            ['contaAtual', 'contaNova', 'contaConf'].forEach(id => { const el = byId(id); if (el) el.value = ''; });
             // Sai do modo admin: os e-mails dos gestores não ficam na tela nem na memória
             if (typeof alState !== 'undefined') { alState = null; const l = byId('alList'); if (l) l.innerHTML = ''; }
         }
         function isModalOpen(id) { const m = byId(id); return !!m && !m.classList.contains('hidden'); }
 
         function requireAdmin() {
-            if (!isAdminMode) { showToast('Ative o Modo Admin para editar o planejamento.', 'info'); return false; }
+            if (!isAdminMode) { showToast('Entre com seu usuário para editar o planejamento.', 'info'); return false; }
             return true;
         }
         function requireOnline() {
@@ -6351,9 +6674,335 @@
             });
         }
 
+        /* ---------- Usuários do painel e histórico de alterações (administradores) ---------- */
+        let usrState = null;   // [{ id, login, nome, papel, ativo, trocar_senha, criado_em, criado_por, ultimo_acesso }]
+        let usrCredText = '';  // senha provisória mostrada uma vez; some ao fechar
+        const LOGIN_RE = /^[a-z0-9]+([._-][a-z0-9]+)*$/;
+
+        function fmtDataHora(iso) {
+            if (!iso) return '—';
+            const d = new Date(iso);
+            if (isNaN(d)) return '—';
+            return d.toLocaleString('pt-BR', { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' });
+        }
+        function gerarSenha() {
+            const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnpqrstuvwxyz23456789';
+            const a = new Uint32Array(12);
+            crypto.getRandomValues(a);
+            let s = Array.from(a, x => chars[x % chars.length]).join('');
+            if (!/\d/.test(s)) s = s.slice(0, 11) + String(2 + (a[0] % 8));
+            if (!/[A-Za-z]/.test(s)) s = 'K' + s.slice(1);
+            return s;
+        }
+        function usrSugerirLogin() {
+            const el = byId('usrLogin');
+            if (el.dataset.touched) return;
+            const p = normTxt(byId('usrNome').value).replace(/[^a-z0-9\s]/g, ' ').trim().split(/\s+/).filter(Boolean);
+            el.value = !p.length ? '' : (p.length > 1 ? `${p[0]}.${p[p.length - 1]}` : p[0]).slice(0, 40);
+        }
+        function usrResetForm() {
+            byId('usrNome').value = '';
+            byId('usrLogin').value = '';
+            byId('usrLogin').dataset.touched = '';
+            byId('usrPapel').value = 'editor';
+            byId('usrSenha').value = gerarSenha();
+        }
+        function usrLimparCredenciais() {
+            usrCredText = '';
+            const box = byId('usrResultado');
+            if (box) { box.innerHTML = ''; box.classList.add('hidden'); }
+        }
+
+        async function openUsuariosModal() {
+            closeUserMenu();
+            if (!isAdminUser()) { showToast('Somente administradores gerenciam usuários.', 'info'); return; }
+            if (!requireOnline()) return;
+            usrResetForm();
+            usrLimparCredenciais();
+            byId('usrList').innerHTML = '<p class="p-4 text-xs text-slate-500"><i class="fa-solid fa-spinner fa-spin mr-1.5"></i>Carregando...</p>';
+            openCrudModal('usuariosModal');
+            setTimeout(() => byId('usrNome').focus(), 80);
+            await loadUsuarios();
+        }
+        function closeUsuariosModal() {
+            usrLimparCredenciais();
+            closeCrudModal('usuariosModal');
+        }
+        async function loadUsuarios() {
+            try {
+                usrState = (await sbRpc('admin_usuarios', {})) || [];
+                renderUsuarios();
+            } catch (e) {
+                byId('usrList').innerHTML = `<p class="p-4 text-xs text-red-600">Não foi possível carregar os usuários: ${escapeHTML(e.message)}</p>`;
+            }
+        }
+        function renderUsuarios() {
+            const list = byId('usrList');
+            if (!usrState || !usrState.length) { list.innerHTML = '<p class="p-4 text-xs text-slate-500">Nenhum usuário.</p>'; return; }
+            list.innerHTML = usrState.map(u => {
+                const self = !!currentUser && u.login === currentUser.login;
+                const info = [
+                    `<span class="font-mono">${escapeHTML(u.login)}</span>${self ? ' <span class="font-semibold text-[#1E56A0]">(você)</span>' : ''}`,
+                    `último acesso: ${escapeHTML(fmtDataHora(u.ultimo_acesso))}`,
+                    u.criado_por ? `cadastrado por ${escapeHTML(u.criado_por)}` : ''
+                ].filter(Boolean).join(' · ');
+                return `<div class="usr-row flex flex-wrap items-center gap-3 px-4 py-3 ${u.ativo ? '' : 'bg-slate-50'}" data-id="${Number(u.id)}">
+                    <div class="flex-1 min-w-[220px]">
+                        <input data-f="nome" type="text" maxlength="120" value="${escapeHTML(u.nome)}" aria-label="Nome de ${escapeHTML(u.login)}" class="w-full px-2.5 py-1.5 text-sm font-bold text-slate-800 bg-transparent border border-transparent hover:border-slate-200 focus:bg-white focus:border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#1E56A0]">
+                        <p class="text-[11px] text-slate-500 mt-0.5 px-2.5">${info}${u.trocar_senha && u.ativo ? ' · <span class="text-amber-700 font-semibold">ainda não trocou a senha provisória</span>' : ''}</p>
+                    </div>
+                    <select data-f="papel" ${self ? 'disabled' : ''} aria-label="Perfil" class="px-2.5 py-1.5 text-xs font-bold bg-white border border-slate-300 rounded-lg cursor-pointer disabled:cursor-not-allowed disabled:opacity-70">
+                        <option value="editor" ${u.papel === 'editor' ? 'selected' : ''}>Editor</option>
+                        <option value="admin" ${u.papel === 'admin' ? 'selected' : ''}>Administrador</option>
+                    </select>
+                    <label class="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-700 ${self ? 'opacity-70' : 'cursor-pointer'}">
+                        <input data-f="ativo" type="checkbox" ${u.ativo ? 'checked' : ''} ${self ? 'disabled' : ''}> Ativo
+                    </label>
+                    <div class="flex items-center gap-1.5">
+                        <button type="button" data-act="salvar" disabled class="px-3 py-1.5 rounded-lg text-xs font-bold text-white bg-[#1E56A0] hover:bg-[#0F2C59] cursor-pointer disabled:bg-slate-200 disabled:text-slate-400 disabled:cursor-default">Salvar</button>
+                        <button type="button" data-act="senha" ${self ? 'disabled title="Para a sua senha, use Minha conta"' : ''} class="px-3 py-1.5 rounded-lg text-xs font-bold text-slate-700 bg-slate-100 hover:bg-slate-200 cursor-pointer disabled:opacity-50 disabled:cursor-default">Redefinir senha</button>
+                    </div>
+                </div>`;
+            }).join('');
+        }
+        function usrRowValues(row) {
+            return {
+                nome: row.querySelector('[data-f="nome"]').value.trim(),
+                papel: row.querySelector('[data-f="papel"]').value,
+                ativo: row.querySelector('[data-f="ativo"]').checked
+            };
+        }
+        function usrRowChanged(row) {
+            const u = (usrState || []).find(x => Number(x.id) === Number(row.dataset.id));
+            if (!u) return false;
+            const v = usrRowValues(row);
+            return v.nome !== u.nome || v.papel !== u.papel || v.ativo !== !!u.ativo;
+        }
+        function usrArm(btn, label) {
+            if (btn.dataset.armed === '1') { btn.dataset.armed = ''; return true; }
+            btn.dataset.armed = '1';
+            btn.dataset.label = btn.dataset.label || btn.textContent;
+            btn.textContent = label;
+            setTimeout(() => { if (btn.dataset.armed === '1') { btn.dataset.armed = ''; btn.textContent = btn.dataset.label; } }, 4000);
+            return false;
+        }
+        document.addEventListener('input', e => {
+            const row = e.target.closest && e.target.closest('#usrList .usr-row');
+            if (row) row.querySelector('[data-act="salvar"]').disabled = !usrRowChanged(row);
+        });
+        document.addEventListener('change', e => {
+            const row = e.target.closest && e.target.closest('#usrList .usr-row');
+            if (row) row.querySelector('[data-act="salvar"]').disabled = !usrRowChanged(row);
+        });
+        document.addEventListener('click', async e => {
+            const btn = e.target.closest && e.target.closest('#usrList button[data-act]');
+            if (!btn || btn.disabled) return;
+            const row = btn.closest('.usr-row');
+            const u = (usrState || []).find(x => Number(x.id) === Number(row.dataset.id));
+            if (!u) return;
+            if (btn.dataset.act === 'salvar') {
+                const v = usrRowValues(row);
+                if (v.nome.length < 2) { showToast('Informe o nome da pessoa.', 'error'); return; }
+                if (u.ativo && !v.ativo && !usrArm(btn, 'Desativar?')) return;
+                btn.disabled = true;
+                try {
+                    await sbRpc('admin_usuario_atualizar', { p_id: Number(u.id), p_nome: v.nome, p_papel: v.papel, p_ativo: v.ativo });
+                    showToast(v.ativo ? `Usuário ${u.login} atualizado.` : `Acesso de ${u.login} desativado.`, 'success');
+                    await loadUsuarios();
+                } catch (err) {
+                    showToast(`Não foi possível salvar: ${err.message}`, 'error');
+                    btn.disabled = false;
+                }
+            } else if (btn.dataset.act === 'senha') {
+                if (!usrArm(btn, 'Confirmar?')) return;
+                btn.disabled = true;
+                const nova = gerarSenha();
+                try {
+                    await sbRpc('admin_usuario_redefinir_senha', { p_id: Number(u.id), p_senha: nova });
+                    usrMostrarCredenciais('Senha redefinida', u.nome, u.login, nova);
+                    await loadUsuarios();
+                } catch (err) {
+                    showToast(`Não foi possível redefinir: ${err.message}`, 'error');
+                    btn.disabled = false;
+                    btn.textContent = btn.dataset.label || 'Redefinir senha';
+                }
+            }
+        });
+
+        let usrBusy = false;
+        async function usrCriar() {
+            if (usrBusy) return;
+            const nome = byId('usrNome').value.trim().replace(/\s+/g, ' ');
+            const login = byId('usrLogin').value.trim().toLowerCase();
+            const papel = byId('usrPapel').value === 'admin' ? 'admin' : 'editor';
+            const senha = byId('usrSenha').value;
+            if (nome.length < 2) { showToast('Informe o nome da pessoa.', 'error'); byId('usrNome').focus(); return; }
+            if (!LOGIN_RE.test(login) || login.length < 3 || login.length > 40) {
+                showToast('Login inválido: use letras minúsculas, números e . _ - (ex.: maria.silva).', 'error');
+                byId('usrLogin').focus();
+                return;
+            }
+            if ((usrState || []).some(x => x.login === login)) { showToast(`Já existe um usuário com o login ${login}.`, 'error'); return; }
+            if (!senhaForte(senha)) { showToast('A senha provisória precisa de 10 a 72 caracteres, com letras e números.', 'error'); return; }
+            usrBusy = true;
+            const btn = byId('usrCriarBtn');
+            btn.disabled = true;
+            try {
+                await sbRpc('admin_usuario_criar', { p_login: login, p_nome: nome, p_papel: papel, p_senha: senha });
+                usrMostrarCredenciais('Usuário cadastrado', nome, login, senha);
+                usrResetForm();
+                await loadUsuarios();
+            } catch (e) {
+                showToast(`Não foi possível cadastrar: ${e.message}`, 'error');
+            } finally {
+                usrBusy = false;
+                btn.disabled = false;
+            }
+        }
+        function usrMostrarCredenciais(titulo, nome, login, senha) {
+            const url = /^https?:$/.test(location.protocol) ? `${location.origin}${location.pathname}` : '';
+            usrCredText = `Painel PPA COREN-PE${url ? `\nEndereço: ${url}` : ''}\nUsuário: ${login}\nSenha provisória: ${senha}\nNo primeiro acesso, o painel pede uma senha pessoal.`;
+            const box = byId('usrResultado');
+            box.innerHTML = `<div class="flex flex-wrap items-start gap-3">
+                <i class="fa-solid fa-key text-emerald-600 mt-0.5"></i>
+                <div class="flex-1 min-w-[220px] text-xs text-slate-700 space-y-1">
+                    <p class="font-bold text-emerald-800">${escapeHTML(titulo)}: ${escapeHTML(nome)}</p>
+                    <p>Usuário: <code class="font-mono font-bold text-slate-900">${escapeHTML(login)}</code> · Senha provisória: <code class="font-mono font-bold text-slate-900 select-all">${escapeHTML(senha)}</code></p>
+                    <p class="text-slate-500">Passe esses dados à pessoa por um canal reservado. A senha provisória não fica guardada em lugar nenhum: copie agora.</p>
+                </div>
+                <button type="button" onclick="usrCopiarCredenciais()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold text-emerald-800 bg-white border border-emerald-300 hover:bg-emerald-100 cursor-pointer"><i class="fa-regular fa-copy"></i>Copiar</button>
+            </div>`;
+            box.classList.remove('hidden');
+        }
+        function usrCopiarCredenciais() {
+            if (!usrCredText) return;
+            if (!navigator.clipboard) { showToast('Copie selecionando o texto.', 'info'); return; }
+            navigator.clipboard.writeText(usrCredText).then(
+                () => showToast('Dados de acesso copiados.', 'success'),
+                () => showToast('Não foi possível copiar: selecione o texto.', 'error'));
+        }
+
+        /* Histórico */
+        const HIST_ACAO = {
+            INSERT: ['Incluiu', 'fa-plus', 'bg-emerald-50 text-emerald-700 border-emerald-200'],
+            UPDATE: ['Alterou', 'fa-pen', 'bg-blue-50 text-[#1E56A0] border-blue-200'],
+            DELETE: ['Excluiu', 'fa-trash-can', 'bg-red-50 text-red-700 border-red-200'],
+            LOGIN: ['Entrou no painel', 'fa-right-to-bracket', 'bg-slate-100 text-slate-600 border-slate-200'],
+            SENHA: ['Trocou a própria senha', 'fa-key', 'bg-slate-100 text-slate-600 border-slate-200'],
+            SENHA_REDEFINIDA: ['Redefiniu uma senha', 'fa-key', 'bg-amber-50 text-amber-800 border-amber-200'],
+            USUARIO_CRIADO: ['Cadastrou usuário', 'fa-user-plus', 'bg-violet-50 text-violet-700 border-violet-200'],
+            USUARIO_ALTERADO: ['Alterou usuário', 'fa-user-pen', 'bg-violet-50 text-violet-700 border-violet-200']
+        };
+        const HIST_TABELA = {
+            ppa_initiatives: 'Iniciativa', ppa_gestores: 'Gestor', gestor_photos: 'Foto do gestor', ppa_snapshots: 'Retrato mensal',
+            ppa_fmea_overrides: 'Calibração FMEA', gestor_emails: 'E-mail do gestor', usuarios: 'Usuário'
+        };
+        const HIST_CAMPO = {
+            eixo: 'Eixo', objetivo: 'Objetivo', numero: 'Nº IE', iniciativa: 'Descrição', gestor: 'Gestor', gestor_original: 'Gestor original',
+            area: 'Área', sei: 'SEI', pad: 'PAD', portaria: 'Portaria', status: 'Status', nome: 'Nome', email: 'E-mail', photo_data: 'Foto',
+            gestor_name: 'Gestor', label: 'Mês', oes: 'Indicadores', item_key: 'Item', s: 'Severidade', o: 'Ocorrência', d: 'Detecção',
+            papel: 'Perfil', ativo: 'Ativo'
+        };
+        const HIST_PAGINA = 100;
+        let histState = { rows: [], fim: true, carregando: false };
+
+        async function openHistoricoModal() {
+            closeUserMenu();
+            if (!isAdminUser()) { showToast('Somente administradores veem o histórico.', 'info'); return; }
+            if (!requireOnline()) return;
+            byId('histBusca').value = '';
+            byId('histUsuario').innerHTML = '<option value="">Todas as pessoas</option>';
+            openCrudModal('historicoModal');
+            try {
+                const us = (await sbRpc('admin_usuarios', {})) || [];
+                byId('histUsuario').innerHTML = '<option value="">Todas as pessoas</option>'
+                    + us.map(u => `<option value="${escapeHTML(u.login)}">${escapeHTML(u.nome)} (${escapeHTML(u.login)})</option>`).join('')
+                    + '<option value="sistema">Sistema (automático)</option>';
+            } catch (e) { /* o filtro por pessoa fica só com "Todas" */ }
+            await carregarHistorico(true);
+        }
+        async function carregarHistorico(reset) {
+            if (histState.carregando) return;
+            histState.carregando = true;
+            const list = byId('histList');
+            if (reset) {
+                histState = { rows: [], fim: true, carregando: true };
+                list.innerHTML = '<p class="p-4 text-xs text-slate-500"><i class="fa-solid fa-spinner fa-spin mr-1.5"></i>Carregando...</p>';
+            }
+            try {
+                const ultimo = histState.rows.length ? histState.rows[histState.rows.length - 1].id : null;
+                const rows = (await sbRpc('admin_auditoria', {
+                    p_limite: HIST_PAGINA,
+                    p_antes_id: reset ? null : ultimo,
+                    p_usuario: byId('histUsuario').value || null,
+                    p_busca: byId('histBusca').value.trim() || null
+                })) || [];
+                histState.rows = histState.rows.concat(rows);
+                histState.fim = rows.length < HIST_PAGINA;
+                renderHistorico();
+            } catch (e) {
+                list.innerHTML = `<p class="p-4 text-xs text-red-600">Não foi possível carregar o histórico: ${escapeHTML(e.message)}</p>`;
+            } finally {
+                histState.carregando = false;
+            }
+        }
+        function histValor(campo, v) {
+            if (v === null || v === undefined || v === '') return '<em class="text-slate-400 not-italic">vazio</em>';
+            if (campo === 'ativo' || typeof v === 'boolean') return v ? 'sim' : 'não';
+            if (campo === 'papel') return escapeHTML(papelLabel(v));
+            const full = typeof v === 'object' ? JSON.stringify(v) : String(v);
+            const s = full.length > 140 ? `${full.slice(0, 139)}…` : full;
+            return `<span title="${escapeHTML(full)}">${escapeHTML(s)}</span>`;
+        }
+        function histMudancas(r) {
+            const alt = r.alteracoes && typeof r.alteracoes === 'object' ? r.alteracoes : null;
+            if (!alt) return '';
+            const keys = Object.keys(alt);
+            if (!keys.length) return '';
+            const linhas = keys.map(k => {
+                const par = Array.isArray(alt[k]) ? alt[k] : [null, alt[k]];
+                const rotulo = escapeHTML(HIST_CAMPO[k] || k);
+                if (r.acao === 'INSERT') return `<li><span class="font-semibold text-slate-600">${rotulo}:</span> ${histValor(k, par[1])}</li>`;
+                if (r.acao === 'DELETE') return `<li><span class="font-semibold text-slate-600">${rotulo}:</span> <span class="line-through decoration-red-300">${histValor(k, par[0])}</span></li>`;
+                return `<li><span class="font-semibold text-slate-600">${rotulo}:</span> <span class="text-red-700/80">${histValor(k, par[0])}</span> <i class="fa-solid fa-arrow-right-long text-[10px] text-slate-400 mx-1"></i> <span class="text-emerald-700 font-semibold">${histValor(k, par[1])}</span></li>`;
+            }).join('');
+            const ul = `<ul class="mt-1.5 space-y-0.5 text-[11px] text-slate-700 break-words">${linhas}</ul>`;
+            return r.acao !== 'UPDATE' && keys.length > 3
+                ? `<details class="mt-1"><summary class="text-[11px] font-semibold text-[#1E56A0] cursor-pointer">Ver os ${keys.length} campos</summary>${ul}</details>`
+                : ul;
+        }
+        function renderHistorico() {
+            const list = byId('histList');
+            byId('histMais').classList.toggle('hidden', histState.fim);
+            if (!histState.rows.length) { list.innerHTML = '<p class="p-4 text-xs text-slate-500">Nenhum registro encontrado.</p>'; return; }
+            let dia = '';
+            list.innerHTML = histState.rows.map(r => {
+                const d = new Date(r.em);
+                const diaTxt = isNaN(d) ? '' : d.toLocaleDateString('pt-BR', { weekday: 'long', day: '2-digit', month: 'long', year: 'numeric' });
+                const hora = isNaN(d) ? '' : d.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
+                const sep = diaTxt !== dia ? `<p class="sticky top-0 z-[1] bg-white/95 backdrop-blur-xs pt-3 pb-1.5 text-[11px] font-extrabold uppercase tracking-wider text-slate-500">${escapeHTML(diaTxt)}</p>` : '';
+                dia = diaTxt;
+                const ac = HIST_ACAO[r.acao] || [r.acao, 'fa-circle', 'bg-slate-100 text-slate-600 border-slate-200'];
+                const quem = r.usuario === 'sistema' ? 'Sistema' : (r.nome || r.usuario);
+                const alvo = [HIST_TABELA[r.tabela] || '', String(r.registro || '').replace(/^(IE\s*\d+)\.(?=\s|$)/i, '$1')].filter(Boolean).join(' · ');
+                return `${sep}<div class="flex gap-3 py-2.5 border-b border-slate-100">
+                    <span class="text-[11px] font-bold text-slate-500 w-11 shrink-0 pt-0.5">${escapeHTML(hora)}</span>
+                    <div class="flex-1 min-w-0">
+                        <div class="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs">
+                            <span class="font-bold text-slate-800" title="${escapeHTML(r.usuario)}">${escapeHTML(quem)}</span>
+                            <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full border text-[10px] font-bold ${ac[2]}"><i class="fa-solid ${ac[1]}"></i>${escapeHTML(ac[0])}</span>
+                            ${alvo ? `<span class="text-slate-600">${escapeHTML(alvo)}</span>` : ''}
+                        </div>
+                        ${r.resumo && r.acao !== 'LOGIN' && r.acao !== 'SENHA' ? `<p class="text-[11px] text-slate-500 mt-0.5">${escapeHTML(r.resumo)}</p>` : ''}
+                        ${histMudancas(r)}
+                    </div>
+                </div>`;
+            }).join('');
+        }
+
         /* ---------- E-mails e alertas do preenchimento mensal ---------- */
         // Os e-mails ficam no esquema private do Supabase: só chegam ao navegador
-        // no modo admin (com PIN) e nunca entram na exportação pública.
+        // para quem está logado e nunca entram na exportação pública.
         const AL_EMAIL_RE = /^[^@\s<>,;"]+@[^@\s<>,;"]+\.[a-z]{2,}$/i;
         const AL_TIPO_LABEL = { '5_dias': '5 dias úteis antes', '1_dia': '1 dia antes', 'hoje': 'último dia' };
         let alState = null; // { status, emails: Map(nome → e-mail), rows: [{ nome, pend, ativas }] }
